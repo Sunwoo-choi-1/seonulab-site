@@ -23,6 +23,11 @@
     .bgrid figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; }
     .bgrid figcaption b { display: block; font-size: 15px; }
     @media (max-width: 640px) { .bgrid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+    /* 시작하기 버튼 줄 */
+    .start-cta { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+                 margin: 28px 0 6px; padding: 16px 20px; border: 2px solid currentColor; border-radius: 8px; }
+    .start-cta span { font-size: 16px; }
+    @media (max-width: 640px) { .start-cta { flex-direction: column; align-items: stretch; text-align: center; } .start-cta .btn-tang { text-align: center; } }
   </style>
 </head>
 <body>
@@ -97,7 +102,10 @@
         <figcaption><b>지지직 포스터</b>글자 굵기가 바뀌고 TV처럼 끊겨요. 세일 위크</figcaption></figure>
     </div>
 
-    <p class="note">클로드 코드가 아직 없다면 먼저 <a href="/class/start/" class="link-draw">시작하기: 클로드 코드 설치</a>부터 해요.</p>
+    <div class="start-cta">
+      <span>클로드 코드가 아직 없다면 <b>설치부터</b> 해요.</span>
+      <a href="/class/start/" class="btn-tang">시작하기: 클로드 코드 설치 →</a>
+    </div>
 
     <h2 id="tools">이거 만든 깃허브 도구 3개</h2>
     <p>전부 무료예요. <b>설치도 클로드가 해요.</b> 이름만 알아 두면 돼요.</p>
