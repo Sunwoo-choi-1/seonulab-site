@@ -27,6 +27,7 @@
     .start-cta { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
                  margin: 28px 0 6px; padding: 16px 20px; border: 2px solid currentColor; border-radius: 8px; }
     .start-cta span { font-size: 16px; }
+    .prompt-bar .tabs button { white-space: nowrap; }
     @media (max-width: 640px) { .start-cta { flex-direction: column; align-items: stretch; text-align: center; } .start-cta .btn-tang { text-align: center; } }
   </style>
 </head>
@@ -131,8 +132,8 @@ rembg는 가벼운 u2net 모델로 써 줘.
     <div class="prompt" data-prompt>
       <div class="prompt-bar">
         <div class="tabs" role="tablist">
-          <button type="button" role="tab" aria-selected="true" data-tab="win">윈도우 (PowerShell)</button>
-          <button type="button" role="tab" aria-selected="false" data-tab="mac">맥 (터미널)</button>
+          <button type="button" role="tab" aria-selected="true" data-tab="win">윈도우</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="mac">맥</button>
         </div>
         <button type="button" class="copy" data-copy>복사하기</button>
       </div>

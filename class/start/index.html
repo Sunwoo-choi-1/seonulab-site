@@ -15,6 +15,14 @@
   <link rel="icon" href="/assets/profile.jpg" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="/assets/class.css" />
+  <style>
+    /* 탭·명령어가 휴대폰에서 줄 중간에 끊기지 않게 */
+    .prompt-bar .tabs button { white-space: nowrap; }
+    .cmd-list { list-style: none; padding: 0; margin: 10px 0 18px; display: grid; gap: 14px; }
+    .cmd-list li { display: block; }
+    .cmd-list .os { display: block; font-weight: 700; margin-bottom: 4px; }
+    .cmd-list .say { white-space: nowrap; }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -104,15 +112,19 @@
     <div class="prompt" data-prompt>
       <div class="prompt-bar">
         <div class="tabs" role="tablist">
-          <button type="button" role="tab" aria-selected="true" data-tab="win">윈도우 (PowerShell)</button>
-          <button type="button" role="tab" aria-selected="false" data-tab="mac">맥 (터미널)</button>
+          <button type="button" role="tab" aria-selected="true" data-tab="win">윈도우</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="mac">맥</button>
         </div>
         <button type="button" class="copy" data-copy>복사하기</button>
       </div>
 <pre data-pane="win">irm https://claude.ai/install.ps1 | iex</pre>
 <pre data-pane="mac" hidden>curl -fsSL https://claude.ai/install.sh | bash</pre>
     </div>
-    <p>다른 방법도 있어요. 윈도우 <span class="say">winget install Anthropic.ClaudeCode</span> / 맥 <span class="say">brew install --cask claude-code</span> (이 두 방법은 자동 업데이트가 안 돼요).</p>
+    <p>다른 방법도 있어요(이 두 방법은 자동 업데이트가 안 돼요).</p>
+    <ul class="cmd-list">
+      <li><span class="os">윈도우</span><span class="say">winget install Anthropic.ClaudeCode</span></li>
+      <li><span class="os">맥</span><span class="say">brew install --cask claude-code</span></li>
+    </ul>
     <p class="note">윈도우는 <a href="https://git-scm.com/downloads/win" target="_blank" rel="noreferrer" class="link-draw">Git for Windows</a>를 같이 깔아 두면 좋아요(선택). 없어도 클로드 코드는 PowerShell로 돌아가요.</p>
 
     <h2 id="login">첫 실행: 작업 폴더에서 열고 로그인</h2>
