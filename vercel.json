@@ -6,6 +6,7 @@
     { "source": "/class4", "destination": "/class/4/", "permanent": false },
     { "source": "/class5", "destination": "/class/5/", "permanent": false },
     { "source": "/class6", "destination": "/class/6/", "permanent": false },
-    { "source": "/class7", "destination": "/class/7/", "permanent": false }
+    { "source": "/class7", "destination": "/class/7/", "permanent": false },
+    { "source": "/start", "destination": "/class/start/", "permanent": false }
   ]
 }

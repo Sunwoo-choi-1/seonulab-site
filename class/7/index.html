@@ -97,6 +97,8 @@
         <figcaption><b>지지직 포스터</b>글자 굵기가 바뀌고 TV처럼 끊겨요. 세일 위크</figcaption></figure>
     </div>
 
+    <p class="note">클로드 코드가 아직 없다면 먼저 <a href="/class/start/" class="link-draw">시작하기: 클로드 코드 설치</a>부터 해요.</p>
+
     <h2 id="tools">이거 만든 깃허브 도구 3개</h2>
     <p>전부 무료예요. <b>설치도 클로드가 해요.</b> 이름만 알아 두면 돼요.</p>
     <table class="compare">
@@ -113,21 +115,48 @@
         <button type="button" class="copy" data-copy>복사하기</button>
       </div>
 <pre data-pane="ko">모션 배너 만들 준비해 줘.
-Playwright(크롬 포함)랑 FFmpeg가 깔려 있는지 확인하고, 없는 것만 깔아 줘.
-다 깔면 되는지 확인까지 해 줘.</pre>
+Playwright(크롬 포함), FFmpeg, rembg(사진 배경 지우기)가 깔려 있는지 확인하고, 없는 것만 깔아 줘.
+rembg는 가벼운 u2net 모델로 써 줘.
+다 깔면 하나씩 되는지 확인까지 해 줘.</pre>
     </div>
+    <p>직접 깔고 싶으면 아래 명령을 한 줄씩 붙여 넣어요. 먼저 <a href="https://www.python.org/downloads/" target="_blank" rel="noreferrer" class="link-draw">파이썬</a>이 깔려 있어야 해요(윈도우는 설치할 때 'Add python.exe to PATH' 체크).</p>
+    <div class="prompt" data-prompt>
+      <div class="prompt-bar">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-tab="win">윈도우 (PowerShell)</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="mac">맥 (터미널)</button>
+        </div>
+        <button type="button" class="copy" data-copy>복사하기</button>
+      </div>
+<pre data-pane="win">pip install playwright pillow "rembg[cpu]"
+python -m playwright install chromium
+winget install Gyan.FFmpeg</pre>
+<pre data-pane="mac" hidden>pip3 install playwright pillow "rembg[cpu]"
+python3 -m playwright install chromium
+brew install ffmpeg</pre>
+    </div>
+    <p class="note">FFmpeg를 깐 뒤에는 창을 닫고 새로 열어야 인식돼요. 맥에서 brew가 없다면 클로드 코드에게 "FFmpeg 깔아 줘"라고 맡기면 돼요.</p>
 
     <h2 id="ref">마음에 드는 레퍼런스를 넣으면 돼요</h2>
     <p>
       "예쁘게 움직여 줘"라고 하면 평균이 나와요. 말로 설명하기 어려우면 <b>보여 주면 돼요.</b>
-      핀터레스트·유튜브 쇼츠 링크 하나면 클로드가 영상을 받아 장면을 뽑아 보고 움직임을 따라 해요.
+      링크나 영상 파일 하나면 클로드가 장면을 뽑아 보고 움직임을 따라 해요.
     </p>
+    <table class="compare">
+      <thead><tr><th>참고 사이트</th><th>넣는 법</th></tr></thead>
+      <tbody>
+        <tr><td><b>핀터레스트</b><br><a href="https://www.pinterest.com/search/pins/?q=christmas%20motion%20graphics" target="_blank" rel="noreferrer" class="link-draw">pinterest.com ↗</a></td><td>영상 핀 <b>링크만</b> 붙여 넣으면 돼요. 검색어: christmas motion graphics, holiday banner animation</td></tr>
+        <tr><td><b>유튜브 쇼츠 · 인스타 릴스</b></td><td>영상 <b>링크만</b> 붙여 넣으면 돼요. 받는 도구(yt-dlp)는 클로드가 깔아요</td></tr>
+        <tr><td><b>드리블</b> (모션 디자인)<br><a href="https://dribbble.com/search/christmas-animation" target="_blank" rel="noreferrer" class="link-draw">dribbble.com ↗</a></td><td>자동 접속을 막아 둬서 링크로는 못 받아요. 영상·GIF를 <b>저장하거나 화면 녹화</b>해서 파일로 넣어요</td></tr>
+        <tr><td><b>비핸스</b> (브랜드 모션)<br><a href="https://www.behance.net/search/projects/christmas%20motion%20graphics" target="_blank" rel="noreferrer" class="link-draw">behance.net ↗</a></td><td>드리블과 같아요. 저장하거나 화면 녹화한 <b>파일</b>로 넣어요</td></tr>
+      </tbody>
+    </table>
     <div class="prompt" data-prompt>
       <div class="prompt-bar">
         <span class="prompt-label">레퍼런스 넣기</span>
         <button type="button" class="copy" data-copy>복사하기</button>
       </div>
-<pre data-pane="ko">이 영상처럼 우리 가게 크리스마스 배너 만들어 줘: <span class="blank">[핀터레스트·유튜브 링크]</span>
+<pre data-pane="ko">이 영상처럼 우리 가게 크리스마스 배너 만들어 줘: <span class="blank">[링크 또는 내 컴퓨터 영상 파일 경로]</span>
 영상을 받아서 장면을 뽑아 보고, 무엇이 어떻게 움직이는지 먼저 한 줄로 알려 줘.
 움직임만 참고하고, 사진과 문구는 내 걸로 넣어 줘.
 - 가게 이름: <span class="blank">[ ]</span>
@@ -181,7 +210,7 @@ API 키는 쓰지 마. 받은 사진은 assets 폴더에 넣고 나한테 보여
       <li><b>고칠 때도 보이는 대로 말하면 돼요.</b> <span class="say">글자 더 크게</span> <span class="say">더 천천히 돌게</span> <span class="say">카드가 더 빨리 나오게</span> <span class="say">날짜 12월 20일로</span></li>
       <li>배너 하나 뽑는 데 1~2분 걸려요. 먼저 미리보기(장면 6장)로 확인하고 영상으로 뽑아요.</li>
       <li>크리스마스 전용이 아니에요. 문구·사진만 바꾸면 설날, 오픈 이벤트, 신메뉴에도 그대로 써요.</li>
-      <li>클로드 코드(유료 플랜)에서 확인했어요. 코워크에서 되는지는 아직 확인하지 않았어요.</li>
+      <li>클로드 코드(유료 플랜)에서 확인했어요. 코워크에서 되는지는 아직 확인하지 않았어요. 설치는 <a href="/class/start/" class="link-draw">시작하기</a>에 있어요.</li>
     </ul>
 
     <div class="next">
@@ -199,10 +228,18 @@ API 키는 쓰지 마. 받은 사진은 assets 폴더에 넣고 나한테 보여
     (function () {
       document.querySelectorAll("[data-prompt]").forEach(function (box) {
         var panes = box.querySelectorAll("[data-pane]");
+        var tabs = box.querySelectorAll("[data-tab]");
         var copyBtn = box.querySelector("[data-copy]");
         var timer = null;
+        tabs.forEach(function (t) {
+          t.addEventListener("click", function () {
+            tabs.forEach(function (x) { x.setAttribute("aria-selected", x === t ? "true" : "false"); });
+            panes.forEach(function (pn) { pn.hidden = pn.getAttribute("data-pane") !== t.getAttribute("data-tab"); });
+          });
+        });
         copyBtn.addEventListener("click", function () {
-          var text = panes[0].textContent.replace(/\r\n/g, "\n");
+          var vis = Array.prototype.find.call(panes, function (pn) { return !pn.hidden; });
+          var text = vis.textContent.replace(/\r\n/g, "\n");
           var done = function () {
             copyBtn.textContent = "복사 완료!";
             copyBtn.classList.add("done");
