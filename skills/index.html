@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko" style="color-scheme: light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>스킬 모음 | AI로 다했서누</title>
+  <meta name="description" content="서누가 만든 클로드 스킬을 한곳에. ZIP으로 받아 바로 써 보세요." />
+  <meta property="og:title" content="스킬 모음 | AI로 다했서누" />
+  <meta property="og:description" content="서누가 만든 클로드 스킬을 한곳에. ZIP으로 받아 바로 써 보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sunwoo-site.vercel.app/skills/" />
+  <meta property="og:image" content="https://sunwoo-site.vercel.app/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sunwoo-site.vercel.app/assets/og-image.png" />
+  <link rel="icon" href="/assets/profile.jpg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/assets/class.css" />
+  <style>
+    .btn-ink {
+      display: inline-flex; width: fit-content; align-items: center;
+      margin-top: 1.5rem; padding: 0.75rem 1.5rem;
+      font-size: 0.875rem; font-weight: 700; text-decoration: none;
+      background: var(--ink); color: var(--cream); border-radius: 12px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-ink:hover { background: #3a2414; transform: translateY(-1px); }
+    /* 스킬 */
+    .skill-grid { margin-top: 2.5rem; display: grid; gap: 1.5rem; }
+    @media (min-width: 640px) { .skill-grid { grid-template-columns: 1fr 1fr; } }
+    .skill-card {
+      display: flex; flex-direction: column;
+      background: #fff; border: 2px solid var(--ink); border-radius: 24px;
+      padding: 2rem;
+    }
+    .skill-card .doodle { width: 3.5rem; height: 3.5rem; }
+    .skill-card h3 { margin-top: 1.25rem; font-size: 1.25rem; font-weight: 800; }
+    .skill-card .code { margin-top: 0.25rem; font-size: 0.875rem; font-weight: 700; color: rgba(30, 17, 8, 0.5); }
+    .skill-card .desc { margin-top: 0.75rem; flex: 1; line-height: 1.625; color: rgba(30, 17, 8, 0.75); }
+    .skill-card h3 .maker { margin-left: 0.375rem; font-size: 0.8125rem; font-weight: 700; color: #FF6A00; white-space: nowrap; }
+    .gh-row { margin-top: 1.75rem; display: flex; justify-content: center; }
+    .gh-link {
+      display: inline-flex; align-items: center; gap: 0.875rem; text-decoration: none;
+      background: #fff; border: 2px solid var(--ink); border-radius: 18px; padding: 0.875rem 1.375rem;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+    .gh-link:hover { background: var(--ink); color: var(--cream); transform: translateY(-2px); }
+    .gh-link svg { width: 2rem; height: 2rem; flex-shrink: 0; }
+    .gh-link .kind { display: block; font-size: 0.8125rem; font-weight: 700; opacity: 0.7; }
+    .gh-link .value { display: block; font-weight: 800; }
+    .skill-note { margin-top: 0.75rem; font-size: 0.8125rem; line-height: 1.6; color: rgba(30, 17, 8, 0.55); word-break: keep-all; }
+
+    /* 카드 리프트 */
+    .card-lift { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .card-lift:hover {
+      transform: translateY(-4px) rotate(-0.3deg);
+      box-shadow: 0 10px 0 -3px rgba(30, 17, 8, 0.15);
+    }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a href="/" class="logo">
+        <img src="/assets/logo-face.png" alt="" width="36" height="36" />
+        <span>AI로 다했서누</span>
+      </a>
+      <nav class="site-nav">
+        <a href="/#about" class="link-draw">소개</a>
+        <a href="/#lectures" class="link-draw">강의</a>
+        <a href="/skills/" class="link-draw on">스킬</a>
+        <a href="/class/" class="link-draw">자료실</a>
+        <a href="/#contact" class="link-draw">연락처</a>
+      </nav>
+      <details class="mnav">
+        <summary aria-label="메뉴 열기"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>메뉴</summary>
+        <nav class="mnav-panel">
+          <a href="/#about">소개</a>
+          <a href="/class/">자료실</a>
+          <a href="/skills/" class="on">스킬 모음</a>
+          <a href="/#contact">연락처</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 class="lesson-title"><span class="hl-pen">스킬 모음</span></h1>
+    <p>수업에서 쓰는 스킬은 그대로 나눠 드립니다. 카드뉴스·뉴스레터·브랜딩 가이드 스킬은 압축을 풀지 말고 클로드에 ZIP 파일을 그대로 업로드하세요.</p>
+        <p class="skill-note">아래 스킬은 모두 서누가 만들었습니다. 2차 가공해 상업적 용도로 배포하는 것은 안 되며, 공유할 때는 출처(AI로다했서누 · 서누)를 남겨 주세요.</p>
+        <div class="skill-grid">
+
+          <article class="skill-card card-lift">
+            <svg class="doodle" viewBox="0 0 56 56" fill="none" aria-hidden="true" style="color: var(--ink)">
+              <path d="M18.5 8.3c7.9-.7 15.6-.6 23.4.2 1.8.2 3 1.4 3.1 3.2.5 8.3.4 16.4-.3 24.6-.1 1.7-1.4 2.9-3.1 3-7.7.5-15.3.4-23-.2-1.8-.1-3-1.4-3.1-3.2-.5-8.1-.4-16.1.1-24.3.1-1.8 1.2-3.1 2.9-3.3Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M12.5 15.5c-1.6.4-2.6 1.5-2.7 3.2-.5 8.1-.4 16 .2 24.1.1 1.8 1.4 3 3.2 3.2 7.5.6 14.9.7 22.4.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M22 17.8c5.2-.3 10.3-.2 15.5.2M22 24c4.1-.2 8.1-.1 12.2.2M22 30.2c5 0 9.9.1 14.9.3" stroke="#FF6A00" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <h3>카드뉴스 스킬<span class="maker">(서누 만듦)</span></h3>
+            <p class="code">news-carousel</p>
+            <p class="desc">최신 뉴스를 교차 검증해 큐레이션하고, 인스타그램 카드뉴스 세트로 만들어 주는 스킬. 예약 작업과 묶으면 매일 아침 자동으로 도착합니다.</p>
+            <a href="https://github.com/Sunwoo-choi-1/aisunwoo_cardnews/releases/latest/download/news-carousel-source.zip" class="btn-ink">ZIP 다운로드</a>
+          </article>
+
+          <article class="skill-card card-lift">
+            <svg class="doodle" viewBox="0 0 56 56" fill="none" aria-hidden="true" style="color: var(--ink)">
+              <path d="M7.5 25.3c13.7-6.6 27.5-12 41.8-16.5-2.6 13.2-6.2 25.6-11 37.8-3.5-5-7-9.4-11.2-13.6-6.7-2.9-13-5.1-19.6-7.7Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M27 33.2 48.6 9.5M27.2 33.4c-.8 4-1.2 7.5-1.3 11.3 2.1-2.7 4-5 6.4-7.3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>트렌드 뉴스레터 스킬<span class="maker">(서누 만듦)</span></h3>
+            <p class="code">trend-newsletter</p>
+            <p class="desc">이름, 직업, 얻고 싶은 것만 적으면 내게 맞는 트렌드 브리핑을 만들어 Gmail로 보내 주는 스킬. 디자인은 3종 중에서 고를 수 있습니다.</p>
+            <a href="https://github.com/Sunwoo-choi-1/MY-trend-newsletter/releases/latest/download/trend-newsletter.zip" class="btn-ink">ZIP 다운로드</a>
+          </article>
+
+          <article class="skill-card card-lift">
+            <svg class="doodle" viewBox="0 0 56 56" fill="none" aria-hidden="true" style="color: var(--ink)">
+              <path d="M37.8 9.2c2.1-2.3 5.3-2.4 7.6-.4 2.3 2 2.6 5.2.6 7.5-7.5 8.8-15.3 17-23.8 24.9-3 .9-6 1.6-9.4 2.2.5-3.3 1.1-6.4 1.9-9.5C22 25.6 29.7 17.3 37.8 9.2Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M34.5 12.8c2.6 1.9 4.9 4 7.3 6.6M14.2 34.6c2.4 1.8 4.5 3.7 6.6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M8 49.5c3.5-.9 6.9-.9 10.6-.2" stroke="#FF6A00" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+            <h3>상세페이지 스킬<span class="maker">(서누 만듦)</span></h3>
+            <p class="code">selling-product-page</p>
+            <p class="desc">상품·사진·자랑할 점만 답하면 잘 팔리는 구조로 문구·이미지·HTML을 짜고, 스마트스토어·쿠팡 규격 JPG까지 뽑아 주는 스킬. 템플릿 4종, 카테고리 15개. Claude Code·Codex용이라 압축을 풀어 스킬 폴더에 넣습니다(설치법은 강의 자료에). 함께 든 impeccable은 원작자 라이선스(Apache 2.0)를 따릅니다.</p>
+            <a href="/downloads/sangsepage-skill-set.zip" download class="btn-ink">ZIP 다운로드</a>
+          </article>
+
+          <article class="skill-card card-lift">
+            <svg class="doodle" viewBox="0 0 56 56" fill="none" aria-hidden="true" style="color: var(--ink)">
+              <path d="M27.6 7.8c11.3-.4 20.4 7.4 20.6 17.2.1 5.2-3.6 7.6-7.7 7.1-3.3-.4-5.6 1.4-5.1 4.6.5 3.2 1.9 5.2-.6 7.3-2.1 1.7-4.6 2.3-7.8 2.4C16.3 46.7 7.9 38.4 7.7 27.3 7.5 16.4 16.6 8.2 27.6 7.8Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+              <circle cx="19" cy="22.5" r="3.2" fill="#FF6A00"/>
+              <circle cx="28.5" cy="16.8" r="3" fill="currentColor"/>
+              <circle cx="38.2" cy="21.2" r="2.8" stroke="currentColor" stroke-width="2.2"/>
+              <circle cx="18.2" cy="33.6" r="2.8" stroke="currentColor" stroke-width="2.2"/>
+            </svg>
+            <h3>브랜딩 가이드 스킬<span class="maker">(서누 만듦)</span></h3>
+            <p class="code">branding-guide</p>
+            <p class="desc">질문 5개에 답하면 손님이 고르는 이유·말투·4주 마케팅 실행표·브랜드 컬러 5색·로고 규칙(없으면 시안 3개)을 정리해, brand-guide.md 한 장과 브랜드 보드로 만들어 주는 스킬. 클로드 무료 계정에서도 되고, 챗GPT용 프롬프트는 강의 자료에 있습니다.</p>
+            <a href="https://github.com/Sunwoo-choi-1/branding-guide-skill/releases/latest/download/branding-guide.zip" class="btn-ink">ZIP 다운로드</a>
+          </article>
+
+        </div>
+        <div class="gh-row">
+          <a href="https://github.com/Sunwoo-choi-1" target="_blank" rel="noreferrer" class="gh-link">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M12 25.5c-4.8 1.6-4.8-2.4-6.4-3.2m12.8 6.4v-4.2c0-1.3.2-2-.6-2.8 3.7-.5 7.4-1.8 7.4-8a6.2 6.2 0 0 0-1.6-4.3 5.8 5.8 0 0 0-.2-4.3s-1.3-.4-4.3 1.6a14.8 14.8 0 0 0-8 0C8.1 4.7 6.8 5.1 6.8 5.1a5.8 5.8 0 0 0-.2 4.3A6.2 6.2 0 0 0 5 13.7c0 6.2 3.7 7.5 7.4 8-.8.8-.8 1.6-.6 2.8v4.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>
+              <span class="kind">서누 GitHub · 스킬 원본과 새 버전</span>
+              <span class="value">github.com/Sunwoo-choi-1</span>
+            </span>
+          </a>
+        </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="outro">오늘도 다했서누. 다음에 봬요</p>
+    <p class="copyright">© 2026 서누랩 seonulab · AI로 다했서누</p>
+  </footer>
+  <script>
+    // 휴대폰 메뉴: 항목을 누르거나 바깥을 누르면 닫기
+    (function () {
+      var m = document.querySelector(".mnav");
+      if (!m) return;
+      m.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { m.removeAttribute("open"); }); });
+      document.addEventListener("click", function (e) { if (m.open && !m.contains(e.target)) m.removeAttribute("open"); });
+    })();
+  </script>
+</body>
+</html>
