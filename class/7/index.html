@@ -66,7 +66,7 @@
         <a href="#need">준비물</a>
         <a href="#banners">배너 6개</a>
         <a href="#tools">도구 3개</a>
-        <a href="#skill">한 줄로 끝내기</a>
+        <a href="#skill">배너 스킬</a>
         <a href="#ref">레퍼런스 넣기</a>
         <a href="#free">무료 소스</a>
         <a href="#photo">무료 사진</a>
@@ -162,6 +162,39 @@ brew install ffmpeg</pre>
     <h2 id="skill">영상 속 크리스마스 모션 배너 스킬</h2>
     <p>도구 설치, 사진 받기, 레퍼런스 따라 하기까지 전부 <b>스킬 하나</b>로 묶었어요. 배너 틀 6개, 렌더러, 사진 받기, 레퍼런스 장면 뽑기가 들어 있어요.
       깃허브 <a href="https://github.com/Sunwoo-choi-1/motion-banner-skill" target="_blank" rel="noreferrer" class="link-draw">motion-banner-skill ↗</a>에 공개해 뒀어요.</p>
+    <p><b>도구 3개와 스킬을 한 번에</b> 받으려면 아래 문장 하나만 붙여 넣으면 돼요.</p>
+    <div class="prompt" data-prompt>
+      <div class="prompt-bar">
+        <span class="prompt-label">클로드 코드에 붙여 넣기: 도구 + 스킬 한 번에 설치</span>
+        <button type="button" class="copy" data-copy>복사하기</button>
+      </div>
+<pre data-pane="ko">모션 배너 만들 준비를 한 번에 해 줘.
+1. github.com/Sunwoo-choi-1/motion-banner-skill 저장소의 motion-banner 폴더를 ~/.claude/skills/motion-banner 에 설치해 줘.
+2. Playwright(크롬 포함), FFmpeg, rembg(사진 배경 지우기)가 깔려 있는지 확인하고, 없는 것만 깔아 줘. rembg는 가벼운 u2net 모델로 써 줘.
+3. 다 깔면 하나씩 되는지 확인까지 해 줘.</pre>
+    </div>
+    <p>직접 한 번에 깔 때(파이썬·git 필요):</p>
+    <div class="prompt" data-prompt>
+      <div class="prompt-bar">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-tab="win">윈도우</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="mac">맥</button>
+        </div>
+        <button type="button" class="copy" data-copy>복사하기</button>
+      </div>
+<pre class="cmd" data-pane="win">pip install playwright pillow "rembg[cpu]"
+python -m playwright install chromium
+winget install Gyan.FFmpeg
+git clone https://github.com/Sunwoo-choi-1/motion-banner-skill.git $HOME\motion-banner-skill
+New-Item -ItemType Directory -Force $HOME\.claude\skills | Out-Null
+Copy-Item -Recurse -Force $HOME\motion-banner-skill\motion-banner $HOME\.claude\skills\</pre>
+<pre class="cmd" data-pane="mac" hidden>pip3 install playwright pillow "rembg[cpu]"
+python3 -m playwright install chromium
+brew install ffmpeg
+git clone https://github.com/Sunwoo-choi-1/motion-banner-skill.git ~/motion-banner-skill
+mkdir -p ~/.claude/skills &amp;&amp; cp -R ~/motion-banner-skill/motion-banner ~/.claude/skills/</pre>
+    </div>
+    <p>스킬만 따로 받을 때는 아래를 써요.</p>
     <div class="prompt" data-prompt>
       <div class="prompt-bar">
         <span class="prompt-label">클로드 코드에 붙여 넣기: 스킬 설치</span>
@@ -229,7 +262,6 @@ mkdir -p ~/.claude/skills &amp;&amp; cp -R ~/motion-banner-skill/motion-banner ~
     <h2 id="tips">쓰는 팁</h2>
     <ul class="tips">
       <li><b>고칠 때도 보이는 대로 말하면 돼요.</b> <span class="say">글자 더 크게</span> <span class="say">더 천천히 돌게</span> <span class="say">카드가 더 빨리 나오게</span> <span class="say">날짜 12월 20일로</span></li>
-      <li>배너 하나 뽑는 데 1~2분 걸려요. 먼저 미리보기(장면 6장)로 확인하고 영상으로 뽑아요.</li>
       <li>크리스마스 전용이 아니에요. 문구·사진만 바꾸면 설날, 오픈 이벤트, 신메뉴에도 그대로 써요.</li>
       <li>클로드 코드(유료 플랜)에서 확인했어요. 코워크에서 되는지는 아직 확인하지 않았어요. 설치는 <a href="/class/start/" class="link-draw">시작하기</a>에 있어요.</li>
     </ul>
