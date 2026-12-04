@@ -18,11 +18,14 @@
   <style>
     /* 7강 전용: 배너 6개 미리보기 */
     .bgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 8px; }
-    .bgrid figure { margin: 0; }
+    .bgrid figure { margin: 0; display: flex; flex-direction: column; align-items: flex-start; }
     .bgrid video { width: 100%; aspect-ratio: 9 / 16; display: block; border-radius: 6px; background: #eee; }
-    .bgrid figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; }
+    .bgrid figcaption { margin: 8px 0 10px; font-size: 14px; line-height: 1.45; }
     .bgrid figcaption b { display: block; font-size: 15px; }
     @media (max-width: 640px) { .bgrid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+    .bgrid .save { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-size: 13px; font-weight: 800; text-decoration: none; color: var(--ink); }
+    .bgrid .save:hover { background: var(--tangerine); }
+    .bgrid .save svg { width: 14px; height: 14px; }
     /* 시작하기 버튼 줄 */
     .start-cta { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
                  margin: 28px 0 6px; padding: 16px 20px; border: 2px solid currentColor; border-radius: 8px; }
@@ -101,19 +104,26 @@
 
     <h2 id="banners">이렇게 나와요: 배너 6개</h2>
     <p>인스타 스토리·릴스·매장 모니터용 <b>1080×1920, 8초</b>예요. '우리가게'와 날짜는 예시예요.</p>
+    <p>마음에 드는 배너는 <b>저장하기</b>로 받아 두었다가 레퍼런스로 넣어도 돼요.</p>
     <div class="bgrid">
       <figure><video src="/assets/class/7/banner-1.mp4" poster="/assets/class/7/banner-1.jpg" muted loop autoplay playsinline preload="metadata"></video>
-        <figcaption><b>빙글빙글 글자</b>사진 둘레를 글자가 돌아요. 시즌 메뉴 하나 알릴 때</figcaption></figure>
+        <figcaption><b>빙글빙글 글자</b>사진 둘레를 글자가 돌아요. 시즌 메뉴 하나 알릴 때</figcaption>
+        <a class="save" href="/assets/class/7/banner-1.mp4" download="크리스마스배너_1_빙글빙글글자.mp4"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9.5M6 8.75 10 12.5l4-3.75" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 13v1.5A2 2 0 0 0 5.5 16.5h9a2 2 0 0 0 2-2V13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>저장하기</a></figure>
       <figure><video src="/assets/class/7/banner-2.mp4" poster="/assets/class/7/banner-2.jpg" muted loop autoplay playsinline preload="metadata"></video>
-        <figcaption><b>퍼즐 사진 콜라주</b>폴라로이드가 툭툭 놓이고 큰 사진이 맞춰져요. 선물 세트</figcaption></figure>
+        <figcaption><b>퍼즐 사진 콜라주</b>폴라로이드가 툭툭 놓이고 큰 사진이 맞춰져요. 선물 세트</figcaption>
+        <a class="save" href="/assets/class/7/banner-2.mp4" download="크리스마스배너_2_퍼즐사진콜라주.mp4"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9.5M6 8.75 10 12.5l4-3.75" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 13v1.5A2 2 0 0 0 5.5 16.5h9a2 2 0 0 0 2-2V13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>저장하기</a></figure>
       <figure><video src="/assets/class/7/banner-3.mp4" poster="/assets/class/7/banner-3.jpg" muted loop autoplay playsinline preload="metadata"></video>
-        <figcaption><b>우편함 카드</b>틈에서 카드가 쏙 나와요. 단골 감사 인사</figcaption></figure>
+        <figcaption><b>우편함 카드</b>틈에서 카드가 쏙 나와요. 단골 감사 인사</figcaption>
+        <a class="save" href="/assets/class/7/banner-3.mp4" download="크리스마스배너_3_우편함카드.mp4"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9.5M6 8.75 10 12.5l4-3.75" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 13v1.5A2 2 0 0 0 5.5 16.5h9a2 2 0 0 0 2-2V13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>저장하기</a></figure>
       <figure><video src="/assets/class/7/banner-4.mp4" poster="/assets/class/7/banner-4.jpg" muted loop autoplay playsinline preload="metadata"></video>
-        <figcaption><b>눈 + 달력</b>눈이 내리고 문이 하나씩 열려요. 날짜별 혜택</figcaption></figure>
+        <figcaption><b>눈 + 달력</b>눈이 내리고 문이 하나씩 열려요. 날짜별 혜택</figcaption>
+        <a class="save" href="/assets/class/7/banner-4.mp4" download="크리스마스배너_4_눈+달력.mp4"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9.5M6 8.75 10 12.5l4-3.75" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 13v1.5A2 2 0 0 0 5.5 16.5h9a2 2 0 0 0 2-2V13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>저장하기</a></figure>
       <figure><video src="/assets/class/7/banner-5.mp4" poster="/assets/class/7/banner-5.jpg" muted loop autoplay playsinline preload="metadata"></video>
-        <figcaption><b>카운트다운</b>숫자가 1초마다 줄어요. 세일·오픈 알림</figcaption></figure>
+        <figcaption><b>카운트다운</b>숫자가 1초마다 줄어요. 세일·오픈 알림</figcaption>
+        <a class="save" href="/assets/class/7/banner-5.mp4" download="크리스마스배너_5_카운트다운.mp4"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9.5M6 8.75 10 12.5l4-3.75" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 13v1.5A2 2 0 0 0 5.5 16.5h9a2 2 0 0 0 2-2V13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>저장하기</a></figure>
       <figure><video src="/assets/class/7/banner-6.mp4" poster="/assets/class/7/banner-6.jpg" muted loop autoplay playsinline preload="metadata"></video>
-        <figcaption><b>지지직 포스터</b>글자 굵기가 바뀌고 TV처럼 끊겨요. 세일 위크</figcaption></figure>
+        <figcaption><b>지지직 포스터</b>글자 굵기가 바뀌고 TV처럼 끊겨요. 세일 위크</figcaption>
+        <a class="save" href="/assets/class/7/banner-6.mp4" download="크리스마스배너_6_지지직포스터.mp4"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9.5M6 8.75 10 12.5l4-3.75" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 13v1.5A2 2 0 0 0 5.5 16.5h9a2 2 0 0 0 2-2V13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>저장하기</a></figure>
     </div>
 
     <div class="start-cta">
