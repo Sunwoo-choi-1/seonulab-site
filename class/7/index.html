@@ -34,6 +34,16 @@
     /* 명령어는 줄을 바꾸지 않고 옆으로 밀어서 보기 */
     .prompt pre.cmd { white-space: pre; overflow-x: auto; word-break: normal; }
     @media (max-width: 640px) { .prompt pre.cmd { font-size: 13px; } }
+    /* 직접 설치 명령어 접기 */
+    .toggle { margin-top: 1.25rem; border: 2px solid var(--ink); border-radius: 20px; background: #fff; }
+    .toggle > summary { cursor: pointer; padding: 1rem 1.25rem; font-weight: 800; list-style: none; display: flex; align-items: center; gap: 0.5rem; }
+    .toggle > summary::-webkit-details-marker { display: none; }
+    .toggle > summary::before { content: "▸"; color: var(--tangerine); transition: transform 0.15s ease; }
+    .toggle[open] > summary::before { transform: rotate(90deg); }
+    .toggle .inner { padding: 0 1rem 1rem; }
+    .toggle .inner > p:first-child { margin-top: 0; }
+    /* 다 깔아야 나와요 안내 */
+    .must { margin: 28px 0 0; padding: 16px 20px; border-radius: 8px; background: var(--tangerine); color: #fff; font-size: 17px; }
     @media (max-width: 640px) { .start-cta { flex-direction: column; align-items: stretch; text-align: center; } .start-cta .btn-tang { text-align: center; } }
   </style>
 </head>
@@ -131,51 +141,11 @@
       <a href="/class/start/" class="btn-tang">시작하기: 클로드 코드 설치 →</a>
     </div>
 
-    <h2 id="tools">이거 만든 깃허브 도구 3개</h2>
-    <p>전부 무료예요. <b>설치도 클로드가 해요.</b> 이름만 알아 두면 돼요.</p>
-    <table class="compare">
-      <thead><tr><th>도구</th><th>하는 일</th></tr></thead>
-      <tbody>
-        <tr><td><b>Playwright</b><br><a href="https://github.com/microsoft/playwright" target="_blank" rel="noreferrer" class="link-draw">깃허브 ↗</a></td><td>클로드가 만든 배너를 한 장면씩 찍어요</td></tr>
-        <tr><td><b>FFmpeg</b><br><a href="https://github.com/FFmpeg/FFmpeg" target="_blank" rel="noreferrer" class="link-draw">깃허브 ↗</a></td><td>찍은 장면을 MP4 영상으로 묶어요</td></tr>
-        <tr><td><b>rembg</b><br><a href="https://github.com/danielgatis/rembg" target="_blank" rel="noreferrer" class="link-draw">깃허브 ↗</a></td><td>사진 배경을 지워요 (필요할 때만)</td></tr>
-      </tbody>
-    </table>
+    <p class="must"><b>도구 3개 + 모션 배너 스킬</b>, 이거 다 설치해야 모션 배너가 나와요.</p>
+    <p>아래 문장 하나만 붙여 넣으면 <b>한 번에</b> 깔려요.</p>
     <div class="prompt" data-prompt>
       <div class="prompt-bar">
-        <span class="prompt-label">클로드 코드에 붙여 넣기: 도구 설치</span>
-        <button type="button" class="copy" data-copy>복사하기</button>
-      </div>
-<pre data-pane="ko">모션 배너 만들 준비해 줘.
-Playwright(크롬 포함), FFmpeg, rembg(사진 배경 지우기)가 깔려 있는지 확인하고, 없는 것만 깔아 줘.
-rembg는 가벼운 u2net 모델로 써 줘.
-다 깔면 하나씩 되는지 확인까지 해 줘.</pre>
-    </div>
-    <p>직접 깔고 싶으면 아래 명령을 한 줄씩 붙여 넣어요. 먼저 <a href="https://www.python.org/downloads/" target="_blank" rel="noreferrer" class="link-draw">파이썬</a>이 깔려 있어야 해요(윈도우는 설치할 때 'Add python.exe to PATH' 체크).</p>
-    <div class="prompt" data-prompt>
-      <div class="prompt-bar">
-        <div class="tabs" role="tablist">
-          <button type="button" role="tab" aria-selected="true" data-tab="win">윈도우</button>
-          <button type="button" role="tab" aria-selected="false" data-tab="mac">맥</button>
-        </div>
-        <button type="button" class="copy" data-copy>복사하기</button>
-      </div>
-<pre class="cmd" data-pane="win">pip install playwright pillow "rembg[cpu]"
-python -m playwright install chromium
-winget install Gyan.FFmpeg</pre>
-<pre class="cmd" data-pane="mac" hidden>pip3 install playwright pillow "rembg[cpu]"
-python3 -m playwright install chromium
-brew install ffmpeg</pre>
-    </div>
-    <p class="note">FFmpeg를 깐 뒤에는 창을 닫고 새로 열어야 인식돼요. 맥에서 brew가 없다면 클로드 코드에게 "FFmpeg 깔아 줘"라고 맡기면 돼요.</p>
-
-    <h2 id="skill">영상 속 크리스마스 모션 배너 스킬</h2>
-    <p>도구 설치, 사진 받기, 레퍼런스 따라 하기까지 전부 <b>스킬 하나</b>로 묶었어요. 배너 틀 6개, 렌더러, 사진 받기, 레퍼런스 장면 뽑기가 들어 있어요.
-      깃허브 <a href="https://github.com/Sunwoo-choi-1/motion-banner-skill" target="_blank" rel="noreferrer" class="link-draw">motion-banner-skill ↗</a>에 공개해 뒀어요.</p>
-    <p><b>도구 3개와 스킬을 한 번에</b> 받으려면 아래 문장 하나만 붙여 넣으면 돼요.</p>
-    <div class="prompt" data-prompt>
-      <div class="prompt-bar">
-        <span class="prompt-label">클로드 코드에 붙여 넣기: 도구 + 스킬 한 번에 설치</span>
+        <span class="prompt-label">도구 + 스킬 한 번에 설치</span>
         <button type="button" class="copy" data-copy>복사하기</button>
       </div>
 <pre data-pane="ko">모션 배너 만들 준비를 한 번에 해 줘.
@@ -183,7 +153,9 @@ brew install ffmpeg</pre>
 2. Playwright(크롬 포함), FFmpeg, rembg(사진 배경 지우기)가 깔려 있는지 확인하고, 없는 것만 깔아 줘. rembg는 가벼운 u2net 모델로 써 줘.
 3. 다 깔면 하나씩 되는지 확인까지 해 줘.</pre>
     </div>
-    <p>직접 한 번에 깔 때(파이썬·git 필요):</p>
+    <details class="toggle">
+      <summary>직접 명령어로 한 번에 깔기 (파이썬·git 필요)</summary>
+      <div class="inner">
     <div class="prompt" data-prompt>
       <div class="prompt-bar">
         <div class="tabs" role="tablist">
@@ -204,7 +176,56 @@ brew install ffmpeg
 git clone https://github.com/Sunwoo-choi-1/motion-banner-skill.git ~/motion-banner-skill
 mkdir -p ~/.claude/skills &amp;&amp; cp -R ~/motion-banner-skill/motion-banner ~/.claude/skills/</pre>
     </div>
-    <p>스킬만 따로 받을 때는 아래를 써요.</p>
+      </div>
+    </details>
+
+    <h2 id="tools">이거 만든 깃허브 도구 3개</h2>
+    <p>전부 무료예요. <b>설치도 클로드가 해요.</b> 이름만 알아 두면 돼요.</p>
+    <table class="compare">
+      <thead><tr><th>도구</th><th>하는 일</th></tr></thead>
+      <tbody>
+        <tr><td><b>Playwright</b><br><a href="https://github.com/microsoft/playwright" target="_blank" rel="noreferrer" class="link-draw">깃허브 ↗</a></td><td>클로드가 만든 배너를 한 장면씩 찍어요</td></tr>
+        <tr><td><b>FFmpeg</b><br><a href="https://github.com/FFmpeg/FFmpeg" target="_blank" rel="noreferrer" class="link-draw">깃허브 ↗</a></td><td>찍은 장면을 MP4 영상으로 묶어요</td></tr>
+        <tr><td><b>rembg</b><br><a href="https://github.com/danielgatis/rembg" target="_blank" rel="noreferrer" class="link-draw">깃허브 ↗</a></td><td>사진 배경을 지워요 (필요할 때만)</td></tr>
+      </tbody>
+    </table>
+    <div class="prompt" data-prompt>
+      <div class="prompt-bar">
+        <span class="prompt-label">클로드 코드에 붙여 넣기: 도구 설치</span>
+        <button type="button" class="copy" data-copy>복사하기</button>
+      </div>
+<pre data-pane="ko">모션 배너 만들 준비해 줘.
+Playwright(크롬 포함), FFmpeg, rembg(사진 배경 지우기)가 깔려 있는지 확인하고, 없는 것만 깔아 줘.
+rembg는 가벼운 u2net 모델로 써 줘.
+다 깔면 하나씩 되는지 확인까지 해 줘.</pre>
+    </div>
+    <details class="toggle">
+      <summary>직접 명령어로 도구만 깔기 (파이썬 필요)</summary>
+      <div class="inner">
+    <p>직접 깔고 싶으면 아래 명령을 한 줄씩 붙여 넣어요. 먼저 <a href="https://www.python.org/downloads/" target="_blank" rel="noreferrer" class="link-draw">파이썬</a>이 깔려 있어야 해요(윈도우는 설치할 때 'Add python.exe to PATH' 체크).</p>
+    <div class="prompt" data-prompt>
+      <div class="prompt-bar">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-tab="win">윈도우</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="mac">맥</button>
+        </div>
+        <button type="button" class="copy" data-copy>복사하기</button>
+      </div>
+<pre class="cmd" data-pane="win">pip install playwright pillow "rembg[cpu]"
+python -m playwright install chromium
+winget install Gyan.FFmpeg</pre>
+<pre class="cmd" data-pane="mac" hidden>pip3 install playwright pillow "rembg[cpu]"
+python3 -m playwright install chromium
+brew install ffmpeg</pre>
+    </div>
+    <p class="note">FFmpeg를 깐 뒤에는 창을 닫고 새로 열어야 인식돼요. 맥에서 brew가 없다면 클로드 코드에게 "FFmpeg 깔아 줘"라고 맡기면 돼요.</p>
+      </div>
+    </details>
+
+    <h2 id="skill">영상 속 크리스마스 모션 배너 스킬</h2>
+    <p>도구 설치, 사진 받기, 레퍼런스 따라 하기까지 전부 <b>스킬 하나</b>로 묶었어요. 배너 틀 6개, 렌더러, 사진 받기, 레퍼런스 장면 뽑기가 들어 있어요.
+      깃허브 <a href="https://github.com/Sunwoo-choi-1/motion-banner-skill" target="_blank" rel="noreferrer" class="link-draw">motion-banner-skill ↗</a>에 공개해 뒀어요.</p>
+    <p>스킬만 따로 받을 때는 아래를 써요. (위 도구 3개가 모두 설치되어 있는 경우)</p>
     <div class="prompt" data-prompt>
       <div class="prompt-bar">
         <span class="prompt-label">클로드 코드에 붙여 넣기: 스킬 설치</span>
@@ -212,7 +233,9 @@ mkdir -p ~/.claude/skills &amp;&amp; cp -R ~/motion-banner-skill/motion-banner ~
       </div>
 <pre data-pane="ko">github.com/Sunwoo-choi-1/motion-banner-skill 저장소의 motion-banner 폴더를 ~/.claude/skills/motion-banner 에 설치해줘</pre>
     </div>
-    <p>직접 설치할 때(git 필요):</p>
+    <details class="toggle">
+      <summary>직접 명령어로 스킬만 깔기 (git 필요)</summary>
+      <div class="inner">
     <div class="prompt" data-prompt>
       <div class="prompt-bar">
         <div class="tabs" role="tablist">
@@ -228,6 +251,8 @@ Copy-Item -Recurse -Force $HOME\motion-banner-skill\motion-banner $HOME\.claude\
 mkdir -p ~/.claude/skills &amp;&amp; cp -R ~/motion-banner-skill/motion-banner ~/.claude/skills/</pre>
     </div>
     <p class="note">git이 없으면 <a href="https://github.com/Sunwoo-choi-1/motion-banner-skill/releases/latest/download/motion-banner.zip" class="link-draw">motion-banner.zip(최신판)</a>을 받아 압축을 풀고, 나온 <b>motion-banner</b> 폴더를 통째로 <b>내 사용자 폴더 안의 .claude/skills</b>에 넣어요. 새 버전은 motion-banner-skill 폴더에서 <span class="say">git pull</span> 후 같은 복사 명령을 한 번 더 하면 돼요.</p>
+      </div>
+    </details>
     <div class="prompt" data-prompt data-main>
       <div class="prompt-bar">
         <span class="prompt-label">이 한 줄</span>
