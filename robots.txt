@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sunwoo-site.vercel.app/sitemap.xml
