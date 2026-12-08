@@ -264,12 +264,22 @@
       border: 2px solid var(--ink); background: #fff; border-radius: 999px;
       padding: 0.375rem 1rem; font-size: 0.875rem; font-weight: 700;
     }
-    /* 휴대폰: 태그 길이가 제각각이라 알약 대신 한 줄씩 정리한 경력 카드로 */
+    /* 경력: PC는 태그가 다 보이고, 휴대폰은 '경력 보기' 토글 안에 한 줄씩 */
+    .cv > summary { display: none; }
     @media (max-width: 639px) {
-      .chips {
-        display: block; margin-top: 1.5rem; padding: 0.25rem 1.125rem;
-        background: #fff; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 0 4px 0 var(--ink);
+      .cv {
+        margin-top: 1.5rem; background: #fff; border: 2px solid var(--ink); border-radius: 18px;
+        box-shadow: 0 4px 0 var(--ink); overflow: hidden;
       }
+      .cv > summary {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0.875rem 1.125rem; font-size: 1rem; font-weight: 800; cursor: pointer; list-style: none;
+      }
+      .cv > summary::-webkit-details-marker { display: none; }
+      .cv > summary svg { width: 1.125rem; height: 1.125rem; transition: transform 0.2s ease; }
+      .cv[open] > summary svg { transform: rotate(180deg); }
+      .cv[open] > summary { border-bottom: 2px solid var(--ink); }
+      .chips { display: block; margin-top: 0; padding: 0.25rem 1.125rem; }
       .chips li {
         position: relative; border: 0; border-radius: 0; background: none;
         padding: 0.75rem 0 0.75rem 1.125rem; font-size: 0.9375rem; line-height: 1.45; word-break: keep-all;
@@ -531,15 +541,18 @@
             <br />
             8년 넘게 손으로 하던 일이라, AI 결과물이 실무에서 쓸 만한지 아닌지는 압니다.
           </p>
-          <ul class="chips">
-            <li>콘텐츠 마케터 9년차</li>
-            <li>현재 제주에서 솔로프리너</li>
-            <li>상품 2,000개 운영 중</li>
-            <li>이커머스(11번가·이베이) 마케터 각 2년, 총 4년</li>
-            <li>패션 브랜드(캉골) MD 2년</li>
-            <li>LG 사이언스 협력사 1년</li>
-            <li>캐나다 유학 중 크몽 프리랜서 디자인</li>
-          </ul>
+          <details class="cv" open>
+            <summary>경력 보기<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <ul class="chips">
+              <li>콘텐츠 마케터 9년차</li>
+              <li>현재 제주에서 솔로프리너</li>
+              <li>상품 2,000개 운영 중</li>
+              <li>이커머스(11번가·이베이) 마케터 각 2년, 총 4년</li>
+              <li>패션 브랜드(캉골) 온라인 MD 2년</li>
+              <li>LG 사이언스 협력사 1년</li>
+              <li>캐나다 유학 중 크몽 프리랜서 디자인</li>
+            </ul>
+          </details>
         </div>
       </div>
     </section>
@@ -938,6 +951,17 @@
           window.open(GMAIL, "_blank", "noreferrer");
         }
       });
+    })();
+  </script>
+  <script>
+    // 경력 토글: 휴대폰에서는 접어 두고, PC(640px 이상)에서는 늘 펼쳐 둬요
+    (function () {
+      var cv = document.querySelector(".cv");
+      if (!cv) return;
+      var mq = window.matchMedia("(min-width: 640px)");
+      function sync() { if (mq.matches) cv.setAttribute("open", ""); else cv.removeAttribute("open"); }
+      sync();
+      if (mq.addEventListener) mq.addEventListener("change", sync); else mq.addListener(sync);
     })();
   </script>
   <script>
