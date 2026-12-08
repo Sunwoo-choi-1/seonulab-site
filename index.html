@@ -333,11 +333,11 @@
     .gh-link .value { display: block; font-weight: 800; }
     .skill-note { margin-top: 0.75rem; font-size: 0.8125rem; line-height: 1.6; color: rgba(30, 17, 8, 0.55); word-break: keep-all; }
 
-    /* 휴대폰 바로 가기: 강의·스킬 목록 대신 버튼 두 개 */
-    .quick { display: none; }
+    /* 바로 가기: 강의·스킬 목록 대신 박스 버튼 두 개 (PC·휴대폰 모두, 목록은 /class/·/skills/에) */
+    #lectures, #skills { display: none; }
+    .quick { padding: 2rem 1.25rem 5rem; }
     @media (max-width: 639px) {
-      #lectures, #skills { display: none; }
-      .quick { display: block; padding: 0.5rem 1.25rem 3.5rem; }
+      .quick { padding: 0.5rem 1.25rem 3.5rem; }
     }
     .quick-grid { margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.875rem; }
     .quick-tile {
@@ -351,6 +351,15 @@
     .quick-tile .t { margin-top: auto; font-size: 1.375rem; font-weight: 800; letter-spacing: -0.02em; }
     .quick-tile .d { margin-top: 0.25rem; font-size: 0.8125rem; font-weight: 600; line-height: 1.45; opacity: 0.8; }
     .quick-tile .t::after { content: " →"; }
+    @media (min-width: 640px) {
+      .quick-grid { margin-top: 2rem; gap: 1.5rem; }
+      .quick-tile { min-height: 15rem; padding: 2rem 2rem 1.75rem; border-radius: 24px; }
+      .quick-tile:hover { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+      .quick-tile svg { width: 3.75rem; height: 3.75rem; }
+      .quick-tile .t { font-size: 2rem; }
+      .quick-tile .d { margin-top: 0.5rem; font-size: 1rem; }
+      .quick-tile .d br { display: none; }
+    }
 
     /* 카드 리프트 */
     .card-lift { transition: transform 0.25s ease, box-shadow 0.25s ease; }
@@ -417,9 +426,8 @@
       </a>
       <nav class="site-nav">
         <a href="#about" class="link-draw">소개</a>
-        <a href="#lectures" class="link-draw">강의</a>
-        <a href="#skills" class="link-draw">스킬</a>
         <a href="/class/" class="link-draw">자료실</a>
+        <a href="/skills/" class="link-draw">스킬 모음</a>
         <a href="#contact" class="link-draw">연락처</a>
       </nav>
       <details class="mnav">
@@ -521,7 +529,7 @@
     </section>
 
     <!-- 강의 -->
-    <!-- 휴대폰 바로 가기 (640px 아래에서만 보임) -->
+    <!-- 바로 가기 박스 버튼 (PC·휴대폰 모두. 아래 #lectures·#skills 목록은 숨김) -->
     <section class="quick" aria-labelledby="quick-title">
       <div class="inner">
         <h2 class="section-title" id="quick-title">
@@ -539,7 +547,7 @@
               <path d="M22 17.8c5.2-.3 10.3-.2 15.5.2M22 24c4.1-.2 8.1-.1 12.2.2M22 30.2c5 0 9.9.1 14.9.3" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>
             </svg>
             <span class="t">자료 보기</span>
-            <span class="d">강의 9개 자료와<br />복붙 프롬프트</span>
+            <span class="d">강의 9개 자료와 <br />복붙 프롬프트</span>
           </a>
           <a class="quick-tile" href="/skills/">
             <svg viewBox="0 0 56 56" fill="none" aria-hidden="true">
@@ -550,7 +558,7 @@
               <circle cx="18.2" cy="33.6" r="2.8" stroke="currentColor" stroke-width="2.2"/>
             </svg>
             <span class="t">스킬 모음</span>
-            <span class="d">서누가 만든 스킬<br />4개 ZIP 받기</span>
+            <span class="d">서누가 만든 스킬 <br />4개 ZIP 받기</span>
           </a>
         </div>
       </div>
