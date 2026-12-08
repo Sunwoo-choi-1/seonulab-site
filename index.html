@@ -264,6 +264,22 @@
       border: 2px solid var(--ink); background: #fff; border-radius: 999px;
       padding: 0.375rem 1rem; font-size: 0.875rem; font-weight: 700;
     }
+    /* 휴대폰: 태그 길이가 제각각이라 알약 대신 한 줄씩 정리한 경력 카드로 */
+    @media (max-width: 639px) {
+      .chips {
+        display: block; margin-top: 1.5rem; padding: 0.25rem 1.125rem;
+        background: #fff; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 0 4px 0 var(--ink);
+      }
+      .chips li {
+        position: relative; border: 0; border-radius: 0; background: none;
+        padding: 0.75rem 0 0.75rem 1.125rem; font-size: 0.9375rem; line-height: 1.45; word-break: keep-all;
+      }
+      .chips li + li { border-top: 1px dashed rgba(30, 17, 8, 0.2); }
+      .chips li::before {
+        content: ""; position: absolute; left: 0; top: 1.2rem;
+        width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--tangerine);
+      }
+    }
 
     /* 강의 */
     .lecture-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
