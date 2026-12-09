@@ -90,8 +90,8 @@
     <h1 class="lesson-title">AI로 만든 홈페이지, <span class="hl-pen">검색에 뜨게</span> 하기</h1>
 
     <div class="lede">
-      새로 만든 홈페이지는 검색엔진이 아직 모를 수 있어요. 먼저 <b>구글 서치콘솔</b>과 <b>네이버 서치어드바이저</b> 두 곳에 등록해서 알려 주세요.
-      처음 들어 봤어도 괜찮아요. 클로드 코드에 한 줄 보내면, 클로드가 <b>Aside</b>로 내 브라우저를 열어 등록까지 해 줘요.
+      홈페이지를 새로 만들어도 구글·네이버는 아직 내 사이트를 모르는 경우가 많아요. <b>구글 서치콘솔</b>과 <b>네이버 서치어드바이저</b>에 등록해서 알려 주면 검색에 더 빨리 잡혀요. 두 곳 다 무료예요.
+      처음 들어 봤어도 괜찮아요. 클로드 코드에 한 줄 보내면, 클로드가 <b>Aside</b>로 내 브라우저를 열어 등록하고 사이트맵 제출까지 해 줘요. 서누 홈페이지도 이렇게 했고, 직접 한 건 캡차 한 번 푼 게 다예요.
     </div>
 
     <h2 id="need">시작 전에 준비할 것</h2>
@@ -99,9 +99,9 @@
       <thead><tr><th>준비물</th><th>내용</th></tr></thead>
       <tbody>
         <tr><td><b>클로드 코드</b></td><td>클로드 유료 구독(Pro 이상)에서 써요. 설치는 <a href="/class/start/" class="link-draw">시작하기</a>에 있어요.</td></tr>
-        <tr><td><b>Aside</b></td><td>로그인된 내 브라우저를 대신 조작하는 AI 브라우저예요. 윈도우·맥 둘 다 돼요. <a href="https://aside.com/download" target="_blank" rel="noreferrer" class="link-draw" style="white-space:nowrap">aside.com ↗</a><br>설치한 뒤 Aside <b>설정(Settings) › Developers</b>에서 CLI를 깔고, <b>Skill &amp; MCP</b>에서 Claude Code에 스킬을 추가해요.</td></tr>
+        <tr><td><b>Aside</b></td><td>클로드가 대신 클릭하고 입력할 수 있는 AI 브라우저예요. 여기 로그인해 둔 상태 그대로 클로드가 일해요. 윈도우·맥 둘 다 돼요. <a href="https://aside.com/download" target="_blank" rel="noreferrer" class="link-draw" style="white-space:nowrap">aside.com ↗</a><br>설치한 뒤 Aside <b>설정(Settings) › Developers</b>에서 CLI를 깔고, <b>Skill &amp; MCP</b>에서 Claude Code에 스킬을 추가해요.</td></tr>
         <tr><td><b>로그인</b></td><td><b>Aside 브라우저에서</b> 구글 계정·네이버 계정에 미리 로그인해 둬요. 빌더 사이트라면 관리자 화면도요.</td></tr>
-        <tr><td><b>내 사이트</b></td><td>홈페이지 주소, 그리고 사이트 파일이 있는 폴더(또는 만든 빌더 이름)</td></tr>
+        <tr><td><b>내 사이트</b></td><td>홈페이지 주소, 그리고 사이트 파일이 있는 폴더(빌더로 만들었으면 빌더 이름)</td></tr>
       </tbody>
     </table>
     <details class="toggle">
@@ -167,10 +167,10 @@
       <li><b>[사이트 파일]</b>: 홈페이지 파일이 있는 곳이에요. 홈페이지 폴더에서 클로드 코드를 열었으면 "지금 이 폴더", 파일이 깃허브에만 있으면 저장소 이름을 써요.</li>
     </ul>
     <h2 id="builder">아임웹·카페24 같은 빌더 사이트라면</h2>
-    <p>빌더로 만든 사이트는 클로드가 파일을 직접 고칠 수 없어요. 대신 클로드가 Aside로 <b>빌더 관리자 화면</b>에 들어가서 SEO 설정 칸에 소유확인 메타 태그를 넣는 방식이에요.</p>
+    <p>빌더로 만든 사이트는 클로드가 파일을 직접 고칠 수 없어요. 대신 클로드가 Aside로 <b>빌더 관리자 화면</b>에 들어가서 SEO 설정 칸에 소유권 인증 메타 태그를 넣는 방식이에요.</p>
     <ul class="tips">
       <li><b>관리자 로그인</b>을 Aside 브라우저에 미리 해 두세요.</li>
-      <li>빌더에 따라 메타 태그를 넣는 칸이나 사이트맵 설정 메뉴가 없을 수 있어요. 메뉴가 없으면 이 방법으로는 안 될 수 있어요.</li>
+      <li>빌더에 따라 메타 태그 칸이나 사이트맵 메뉴가 없을 수 있어요. 그럴 땐 이 방법으로 등록하기 어려워요.</li>
     </ul>
     <div class="prompt" data-prompt>
       <div class="prompt-bar">
@@ -188,7 +188,7 @@
     </div>
 
     <h2 id="flow">클로드 + Aside가 하는 순서</h2>
-    <p>먼저 클로드가 사이트 파일에 robots.txt·sitemap.xml·canonical을 넣고 배포해요. 그다음 <b>Aside로 콘솔에 들어가서</b> 아래 순서로 해요.</p>
+    <p>먼저 클로드가 사이트 파일에 robots.txt·sitemap.xml·canonical을 넣고 배포해요. 그다음 <b>Aside로 두 사이트에 들어가서</b> 아래 순서로 해요.</p>
     <ol class="steps">
       <li>
         <span class="n"><i>1</i>네이버 서치어드바이저</span>
@@ -238,8 +238,8 @@
       </li>
       <li>
         <span class="n"><i>2</i>메타 태그는 지우지 마세요</span>
-        <p class="what">소유확인용 메타 태그를 지우면 <b>인증이 풀려요.</b> 나중에 클로드에게 사이트를 고쳐 달라고 할 때도 한마디 붙여 주세요.</p>
-        <p class="ex">예) 소유확인 메타 태그는 그대로 둬</p>
+        <p class="what">소유권 인증 메타 태그를 지우면 <b>인증이 풀려요.</b> 나중에 클로드에게 사이트를 고쳐 달라고 할 때도 한마디 붙여 주세요.</p>
+        <p class="ex">예) 소유권 인증 메타 태그는 그대로 둬</p>
       </li>
       <li>
         <span class="n"><i>3</i>구글: 어떤 검색어로 들어왔는지</span>
@@ -253,11 +253,11 @@
     </ol>
     <ul class="tips">
       <li>새 페이지를 만들면 <span class="say">sitemap.xml에도 넣어 줘</span>라고 같이 말해 주세요.</li>
-      <li>숫자가 0이어도 등록 직후라면 설정이 잘못된 게 아닐 수 있어요. 기다렸다가 다시 보세요.</li>
+      <li>등록 직후에는 숫자가 0이어도 이상한 게 아니에요. 며칠 기다렸다가 다시 보세요.</li>
     </ul>
 
     <h2 id="diy">Aside 없이 직접 하고 싶다면</h2>
-    <p>Aside 없이 내가 직접 등록하는 순서예요. 사이트 파일에 robots.txt·sitemap.xml이 있어야 사이트맵 제출까지 할 수 있어요.</p>
+    <p>Aside 없이 내가 직접 등록하는 순서예요. 사이트맵을 제출하려면 사이트에 sitemap.xml 파일이 먼저 있어야 해요.</p>
     <ol class="steps">
       <li>
         <span class="n"><i>1</i>네이버 서치어드바이저</span>
