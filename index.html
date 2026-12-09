@@ -400,6 +400,11 @@
     .contact .inner { max-width: 56rem; text-align: center; }
     .contact .section-title { justify-content: center; }
     .contact .section-sub { color: rgba(255, 244, 224, 0.75); }
+    .contact-kinds { list-style: none; margin: 1.25rem auto 0; padding: 0; width: fit-content; display: grid; justify-items: start; gap: 0.5rem; }
+    @media (min-width: 640px) { .contact-kinds { width: auto; display: flex; justify-content: center; gap: 1.5rem; } }
+    .contact-kinds li { display: flex; align-items: center; gap: 0.5rem; font-size: 1.0625rem; font-weight: 800; }
+    .contact-kinds li::before { content: ""; width: 0.5rem; height: 0.5rem; background: var(--tangerine); flex-shrink: 0; }
+    .contact-how { margin-top: 1rem; font-size: 0.9375rem; color: rgba(255, 244, 224, 0.75); word-break: keep-all; text-wrap: balance; }
     .contact-grid { margin-top: 2.5rem; display: grid; gap: 1rem; }
     @media (min-width: 640px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
     .contact-tile {
@@ -873,7 +878,13 @@
           </svg>
           연락처
         </h2>
-        <p class="section-sub">강의 문의도, 협업 제안도 환영합니다. 편한 곳으로 연락 주세요.</p>
+        <p class="section-sub">이런 문의를 받고 있어요.</p>
+        <ul class="contact-kinds">
+          <li>기업 강의</li>
+          <li>상세페이지 제작·디자인</li>
+          <li>광고 협업</li>
+        </ul>
+        <p class="contact-how">메일에 회사(브랜드) 이름, 원하는 일정, 하고 싶은 내용을 적어 주세요.</p>
         <div class="contact-grid">
 
           <button type="button" id="copy-email" class="contact-tile">
