@@ -53,6 +53,7 @@
     .ig-list { font-size: 0.875rem; }
     .ig-list td:first-child { padding-right: 0.5rem; }
     .ig-list .say { font-size: 0.8125rem; white-space: nowrap; }
+    .steps .say { white-space: nowrap; }
     /* 다 깔아야 나와요 안내 */
     .must { margin: 28px 0 0; padding: 16px 20px; border-radius: 8px; background: var(--tangerine); color: #fff; font-size: 17px; }
   </style>
@@ -276,14 +277,34 @@ claude plugin install hyperframes@hyperframes</pre>
       저는 이 스킬을 전부 직접 써 본 다음, 클로드에게 <b>제 방식대로 묶어서 제 스킬로 저장해 달라</b>고 했어요.
       그리고 <b>Aside</b>를 깔아서 자동화하고 있어요. Aside는 클로드가 내 브라우저에서 대신 클릭하고 입력하는 AI 브라우저고, 정해 둔 시간마다 일을 알아서 돌려요.
     </p>
+    <p>제가 돌리는 흐름은 두 단계예요.</p>
+    <ol class="steps">
+      <li><span class="n"><i>1</i>매주 1회: 소재 찾고 한 주 짜기</span>
+        <p class="what"><span class="say">/last30days</span>로 내 분야 이슈 소재를 찾고, <span class="say">/ig-viral</span>이 정리해 둔 내 분야 터진 릴스 목록과 합쳐서 <span class="say">/ig-plan</span>이 한 주 업로드 일정을 짜요. 이 단계는 <b>Aside 루틴</b>으로 매주 같은 요일에 자동으로 돌아요.</p>
+        <p class="ex"><b>/ig-viral은 루틴에 넣지 않아요.</b> 원작자가 백그라운드 반복 실행을 막아 뒀어요. 자동으로 대량 수집하면 인스타 이용약관 위반이라 계정이 막힐 수 있어서예요. 한 달에 한 번, 컴퓨터 앞에서 참고할 계정 6~12개를 정해 직접 돌려요(잘되는 형식은 한 계절은 가요). 결과는 swipe.md 파일로 남고, 매주 /ig-plan이 이걸 읽어요.</p>
+      <li><span class="n"><i>2</i>릴스 올리는 날: 기획부터 편집까지</span>
+        <p class="what"><span class="say">/ig-reel</span>은 주제가 있어야 기획을 해요. 그래서 <b>"내 인스타 플랜에서 오늘 요일 칸 주제로 짜 줘"</b>라고 같이 말해요. 그러면 1단계에서 짠 일정의 오늘 주제로 훅·대본·화면 글자·타임라인을 받아요. 찍은 영상은 <span class="say">/hyperframes</span>로 자막·그래픽까지 편집해요.</p>
+        <p class="ex">/ig-plan은 한 주 계획을 plan.md 파일로 저장하는데, /ig-reel은 그 파일을 알아서 읽지 않아요. 그래서 플랜을 보라고 꼭 말해 줘야 해요. 촬영은 직접 하고, 영상 편집은 내 컴퓨터의 Node.js·FFmpeg으로 돌아가서 클로드 코드에서 해요.</p></li>
+    </ol>
     <div class="prompt" data-prompt>
       <div class="prompt-bar">
-        <span class="prompt-label">내 스킬로 저장할 때 (예시)</span>
+        <span class="prompt-label">이 흐름을 내 스킬로 저장할 때 (예시)</span>
         <button type="button" class="copy" data-copy>복사하기</button>
       </div>
-<pre data-pane="ko">지금까지 써 본 인스타 스킬(/ig-audit, /ig-profile, /ig-viral, /ig-plan, /ig-reel, /last30days, /hyperframes)을
-내가 쓰는 순서대로 묶어서 내 스킬 하나로 저장해 줘. 내 인스타그램은 <span class="blank">instagram.com/내계정</span> 이야.</pre>
+<pre data-pane="ko">아래 흐름을 내 스킬 하나로 저장해 줘. 내 인스타그램은 <span class="blank">instagram.com/내계정</span>, 내 분야는 <span class="blank">AI 마케팅</span>이야.
+1. 매주 1회: /last30days로 내 분야 이슈 소재를 찾고, /ig-viral이 남긴 swipe.md(터진 릴스 정리)와 합쳐서 /ig-plan으로 한 주 업로드 일정을 짜 줘. /ig-viral 자체는 한 달에 한 번 내가 있을 때만 돌려.
+2. 릴스 올리는 날: /ig-plan으로 짠 이번 주 플랜(plan.md)을 보고 오늘 올릴 주제로 /ig-reel 기획(훅·대본·화면 글자·타임라인)을 하고, 내가 찍은 영상을 /hyperframes로 자막·그래픽까지 편집해 줘.
+/ig-plan에 필요한 정보(파는 것·핵심 주제·이번 주 있었던 일·소통할 계정)가 없으면 저장하기 전에 먼저 물어봐 줘.
+게시물은 올리지 말고, 결과만 보여 줘. 올리는 건 내가 할게.</pre>
     </div>
+    <div class="prompt" data-prompt>
+      <div class="prompt-bar">
+        <span class="prompt-label">릴스 올리는 날 이 한 줄</span>
+        <button type="button" class="copy" data-copy>복사하기</button>
+      </div>
+<pre data-pane="ko">/ig-reel 내 인스타 플랜(plan.md)에서 오늘 요일 칸 주제로 릴스 짜 줘</pre>
+    </div>
+    <p class="note">저장한 스킬 폴더는 Aside <b>설정 › Capabilities › Skills</b>의 <b>Import</b>로도 넣을 수 있어요. 1단계를 루틴으로 돌리는 법은 아래 페이지에 있어요.</p>
     <div class="start-cta">
       <span>Aside 설치와 자동 실행(루틴) 설정은 <b>따로 정리했어요.</b></span>
       <a href="/class/aside/" class="btn-tang">Aside 설치하기 →</a>
