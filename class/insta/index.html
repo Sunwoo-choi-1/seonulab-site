@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ko" style="color-scheme: light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>인스타 운영, 클로드가 통째로: 서누가 쓰는 스킬 4개 | AI로 다했서누 자료실</title>
+  <meta name="description" content="릴스에서 소개한 클로드 코드 스킬 4개(instagram-agent-skill, last30days, humanizer, hyperframes)의 설치법과 깃허브 링크. 문장 하나로 한 번에 설치하는 법까지." />
+  <meta property="og:title" content="인스타 운영, 클로드가 통째로: 서누가 쓰는 스킬 4개 | AI로 다했서누" />
+  <meta property="og:description" content="instagram-agent-skill, last30days, humanizer, hyperframes. 설치법과 깃허브 링크, 한 번에 설치하는 문장." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://sunwoo-site.vercel.app/class/insta/" />
+  <link rel="canonical" href="https://sunwoo-site.vercel.app/class/insta/" />
+  <meta property="og:image" content="https://sunwoo-site.vercel.app/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sunwoo-site.vercel.app/assets/og-image.png" />
+  <link rel="icon" href="/assets/profile.jpg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/assets/class.css" />
+  <style>
+    /* 명령어는 줄을 바꾸지 않고 옆으로 밀어서 보기 */
+    .prompt pre.cmd { white-space: pre; overflow-x: auto; word-break: normal; }
+    @media (max-width: 640px) { .prompt pre.cmd { font-size: 13px; } }
+    .prompt-bar .tabs button { white-space: nowrap; }
+    /* 시작하기 버튼 줄 */
+    .start-cta { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+                 margin: 28px 0 6px; padding: 16px 20px; border: 2px solid currentColor; border-radius: 8px; }
+    .start-cta span { font-size: 16px; }
+    @media (max-width: 640px) { .start-cta { flex-direction: column; align-items: stretch; text-align: center; } .start-cta .btn-tang { text-align: center; justify-content: center; } }
+    /* 스킬 카드 */
+    .sk { margin-top: 1.5rem; background: #fff; border: 2px solid var(--ink); border-radius: 24px; padding: 1.5rem 1.5rem 1.25rem; }
+    @media (min-width: 640px) { .sk { padding: 2rem 2rem 1.5rem; } }
+    .sk-top { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .sk-num { display: inline-flex; width: 2.25rem; height: 2.25rem; flex: none; align-items: center; justify-content: center;
+              border-radius: 999px; background: var(--tangerine); color: #fff; font-weight: 800; }
+    .sk h3 { font-size: 1.375rem; font-weight: 800; letter-spacing: -0.01em; }
+    .sk .by { font-size: 0.875rem; font-weight: 700; color: var(--ink-70); }
+    .sk .one { margin-top: 0.75rem; font-size: 1.0625rem; font-weight: 700; }
+    .sk p { margin-top: 0.625rem; line-height: 1.7; color: rgba(30, 17, 8, 0.85); }
+    .sk .meta { margin-top: 0.875rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .chip { display: inline-flex; align-items: center; padding: 0.2rem 0.625rem; border: 1.5px solid var(--line); border-radius: 999px;
+            font-size: 0.8125rem; font-weight: 700; color: var(--ink-70); background: var(--cream); }
+    .gh { margin-top: 1.125rem; display: flex; align-items: center; gap: 0.75rem; text-decoration: none;
+          border: 2px solid var(--ink); border-radius: 16px; padding: 0.75rem 1rem; background: #fff;
+          transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease; }
+    .gh:hover { background: var(--ink); color: var(--cream); transform: translateY(-2px); }
+    .gh svg { width: 1.75rem; height: 1.75rem; flex: none; }
+    .gh .kind { display: block; font-size: 0.75rem; font-weight: 700; opacity: 0.7; }
+    .gh .value { display: block; font-weight: 800; word-break: break-all; }
+    .sk .where { margin-top: 1.25rem; font-size: 0.875rem; font-weight: 800; color: var(--ink-70); }
+    .sk .where + .prompt { margin-top: 0.5rem; }
+    .sk .tips { margin-top: 0.875rem; }
+    .sk .tips li { font-size: 0.9375rem; }
+    /* 다 깔아야 나와요 안내 */
+    .must { margin: 28px 0 0; padding: 16px 20px; border-radius: 8px; background: var(--tangerine); color: #fff; font-size: 17px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "인스타 운영, 클로드가 통째로: 서누가 쓰는 스킬 4개",
+    "description": "릴스에서 소개한 클로드 코드 스킬 4개(instagram-agent-skill, last30days, humanizer, hyperframes)의 설치법과 깃허브 링크.",
+    "inLanguage": "ko",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "author": {
+      "@type": "Person",
+      "@id": "https://sunwoo-site.vercel.app/#person",
+      "name": "서누",
+      "url": "https://sunwoo-site.vercel.app/#about"
+    },
+    "publisher": {
+      "@id": "https://sunwoo-site.vercel.app/#person"
+    },
+    "isPartOf": {
+      "@id": "https://sunwoo-site.vercel.app/#website"
+    },
+    "mainEntityOfPage": "https://sunwoo-site.vercel.app/class/insta/",
+    "image": "https://sunwoo-site.vercel.app/assets/og-image.png"
+  }
+  </script>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a href="/" class="logo">
+        <img src="/assets/logo-face.png" alt="" width="36" height="36" />
+        <span>AI로 다했서누</span>
+      </a>
+      <nav class="site-nav">
+        <a href="/#about" class="link-draw">소개</a>
+        <a href="/class/" class="link-draw on">자료실</a>
+        <a href="/skills/" class="link-draw">스킬 모음</a>
+        <a href="/#contact" class="link-draw">연락처</a>
+      </nav>
+      <details class="mnav">
+        <summary aria-label="메뉴 열기"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>메뉴</summary>
+        <nav class="mnav-panel">
+          <a href="/#about">소개</a>
+          <a href="/class/" class="on">자료실</a>
+          <a href="/skills/">스킬 모음</a>
+          <a href="/#contact">연락처</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <div class="lesson-bar">
+    <div class="wrap">
+      <nav class="toc" aria-label="목차">
+        <a href="#need">준비물</a>
+        <a href="#all">한 번에 설치</a>
+        <a href="#ig">① 인스타 스킬</a>
+        <a href="#l30">② last30days</a>
+        <a href="#hum">③ humanizer</a>
+        <a href="#hf">④ hyperframes</a>
+        <a href="#tips">쓰는 팁</a>
+      </nav>
+      <div class="act">
+        <button type="button" class="act-btn" data-copy-main><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M13.5 4.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 4 13.5h.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>설치 문장 복사</span></button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page">
+    <p class="crumb"><a href="/class/">자료실</a> › 인스타 스킬</p>
+    <div class="lesson-head">
+      <span class="lecture-num">IG</span>
+      <span class="lesson-meta">서누 · <time datetime="2026-12-16">2026년 12월 16일</time> 작성</span>
+    </div>
+    <h1 class="lesson-title">인스타 운영, 클로드가 통째로: <span class="hl-pen">서누가 쓰는 스킬 4개</span></h1>
+    <div class="lede">
+      릴스에서 말한 스킬 설치법과 링크예요. 넷 다 <b>무료 오픈소스</b>고, 아래 <b>문장 하나</b>를 클로드 코드에 붙여 넣으면 한 번에 깔려요.
+      콘텐츠 분석·프로필 점검·소재 찾기·한 주 기획·릴스 대본은 인스타 스킬이, 소재는 last30days가, 영어 문장 다듬기는 humanizer가, 영상 그래픽은 hyperframes가 맡아요.
+    </div>
+
+    <h2 id="need">준비물</h2>
+    <table class="compare">
+      <thead><tr><th>구분</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td><b>AI 도구</b></td><td><b>클로드 유료 구독(Pro 이상)의 클로드 코드</b>. 설치가 아직이면 <a href="/class/start/" class="link-draw">시작하기</a>부터 해요.</td></tr>
+        <tr><td><b>컴퓨터</b></td><td>윈도우 또는 맥. 휴대폰만으로는 안 돼요.</td></tr>
+        <tr><td><b>프로그램</b></td><td>hyperframes는 <b>Node.js 22.19 이상</b>과 <b>FFmpeg</b>이 있어야 영상이 나와요. 없으면 클로드가 확인하고, 허락을 받아 깔아요.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="start-cta">
+      <span>클로드 코드가 아직 없다면 <b>설치부터</b> 해요.</span>
+      <a href="/class/start/" class="btn-tang">시작하기: 클로드 코드 설치 →</a>
+    </div>
+
+    <h2 id="all">문장 하나로 4개 한 번에 설치</h2>
+    <p>클로드 코드를 열고 아래 문장을 그대로 붙여 넣어요. 클로드가 깃허브에 있는 설치법을 읽고 차례로 깔아요. 중간에 허락을 물으면 내용을 보고 허락하면 돼요. 중간에 막히면 아래 카드의 명령을 하나씩 넣어요.</p>
+    <div class="prompt" data-prompt data-main>
+      <div class="prompt-bar">
+        <span class="prompt-label">클로드 코드에 붙여 넣기</span>
+        <button type="button" class="copy" data-copy>복사하기</button>
+      </div>
+<pre data-pane="ko">아래 스킬 4개를 클로드 코드에 설치해 줘. 각 저장소 README에 적힌 Claude Code 설치법을 따라 해 줘.
+1. 인스타 스킬 13개: https://github.com/Jakeschincariol/instagram-agent-skill
+2. last30days: https://github.com/mvanhorn/last30days-skill
+3. humanizer: https://github.com/blader/humanizer
+4. hyperframes: https://github.com/heygen-com/hyperframes (Core Skills)
+hyperframes에 필요한 Node.js(22.19 이상)와 FFmpeg이 없으면 물어보고 깔아 줘.
+다 깔면 /ig-reel, /last30days, /humanizer, /hyperframes(플러그인이면 /hyperframes:hyperframes)가 스킬 목록에 보이는지 확인해 줘.</pre>
+    </div>
+    <p class="must">다 깔고 나면 <b>클로드 코드를 한 번 껐다 켜요.</b> 그래야 새 스킬이 목록에 떠요.</p>
+    <p class="note">아래 4개는 서누가 만든 스킬이 아니에요. 원작자가 깃허브에 무료로 공개한 것이고, 라이선스는 각 저장소를 따라요. 별 수는 12월 16일 기준이에요.</p>
+
+    <h2 id="skills" class="sr-only">스킬 4개</h2>
+
+    <!-- ① instagram-agent-skill -->
+    <section class="sk" id="ig">
+      <div class="sk-top"><span class="sk-num">1</span><h3>instagram-agent-skill</h3><span class="by">Jakeschincariol</span></div>
+      <p class="one">인스타 운영에 쓰는 스킬 13개 묶음</p>
+      <p>
+        릴스 대본, 캡션, 캐러셀, 스토리, 댓글·DM 답장, 한 주 기획, 프로필 점검, 지난 콘텐츠 분석까지 13개가 들어 있어요.
+        서누는 이렇게 써요. <span class="say">/ig-audit</span>로 지난 릴스 10개를 평소 조회수와 비교하고,
+        <span class="say">/ig-profile</span>로 프로필을 점검했더니 <b>48점이 72점</b>이 됐어요.
+        <span class="say">/ig-viral</span>로 내 분야에서 터진 릴스를 찾고, <span class="say">/ig-plan</span>으로 한 주를 짜고, <span class="say">/ig-reel</span>로 대본을 받아요.
+      </p>
+      <div class="meta"><span class="chip">★ 1.3만</span><span class="chip">MIT 라이선스</span><span class="chip">명령어 /ig-</span></div>
+      <a class="gh" href="https://github.com/Jakeschincariol/instagram-agent-skill" target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M12 25.5c-4.8 1.6-4.8-2.4-6.4-3.2m12.8 6.4v-4.2c0-1.3.2-2-.6-2.8 3.7-.5 7.4-1.8 7.4-8a6.2 6.2 0 0 0-1.6-4.3 5.8 5.8 0 0 0-.2-4.3s-1.3-.4-4.3 1.6a14.8 14.8 0 0 0-8 0C8.1 4.7 6.8 5.1 6.8 5.1a5.8 5.8 0 0 0-.2 4.3A6.2 6.2 0 0 0 5 13.7c0 6.2 3.7 7.5 7.4 8-.8.8-.8 1.6-.6 2.8v4.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><span class="kind">깃허브 ↗</span><span class="value">github.com/Jakeschincariol/instagram-agent-skill</span></span>
+      </a>
+      <p class="where">따로 깔 때: 클로드 코드 입력창에 한 줄씩</p>
+      <div class="prompt" data-prompt>
+        <div class="prompt-bar">
+          <span class="prompt-label">클로드 코드 입력창</span>
+          <button type="button" class="copy" data-copy>복사하기</button>
+        </div>
+<pre class="cmd" data-pane="ko">/plugin marketplace add Jakeschincariol/instagram-agent-skill
+/plugin install instagram-agent</pre>
+      </div>
+      <ul class="tips">
+        <li>깔고 나서 <b>내 말투 파일(voice.md)</b>부터 채워요. 내 릴스 3개를 보여 주고 <span class="say">이걸로 내 voice.md 써 줘</span>라고 하면 돼요. 모든 스킬이 이 파일을 읽어요.</li>
+        <li>훅 점수처럼 단어 수를 세는 도구는 영어 기준이라 한국어 글에서는 점수를 참고만 해요. 프로필 채점(/ig-profile)과 콘텐츠 분석(/ig-audit)은 한국어 계정에도 그대로 돼요.</li>
+        <li>글을 써 줄 뿐이고, 올리는 건 내가 해요. 내가 허락하기 전에는 아무것도 올라가지 않아요.</li>
+      </ul>
+    </section>
+
+    <!-- ② last30days -->
+    <section class="sk" id="l30">
+      <div class="sk-top"><span class="sk-num">2</span><h3>last30days</h3><span class="by">mvanhorn</span></div>
+      <p class="one">지난 30일 동안 사람들이 실제로 반응한 이야기를 모아 와요</p>
+      <p>
+        주제 하나를 주면 레딧·해커뉴스·유튜브 같은 곳에서 <b>지난 30일 반응</b>을 찾아 좋아요·조회수 순으로 정리해요. 어느 출처까지 보는지는 깔린 도구와 키에 따라 달라요.
+        서누는 릴스 소재를 여기서 찾아요. <span class="say">/last30days AI marketing</span>처럼 쓰면 돼요.
+      </p>
+      <div class="meta"><span class="chip">★ 8.5만</span><span class="chip">MIT 라이선스</span><span class="chip">명령어 /last30days</span></div>
+      <a class="gh" href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M12 25.5c-4.8 1.6-4.8-2.4-6.4-3.2m12.8 6.4v-4.2c0-1.3.2-2-.6-2.8 3.7-.5 7.4-1.8 7.4-8a6.2 6.2 0 0 0-1.6-4.3 5.8 5.8 0 0 0-.2-4.3s-1.3-.4-4.3 1.6a14.8 14.8 0 0 0-8 0C8.1 4.7 6.8 5.1 6.8 5.1a5.8 5.8 0 0 0-.2 4.3A6.2 6.2 0 0 0 5 13.7c0 6.2 3.7 7.5 7.4 8-.8.8-.8 1.6-.6 2.8v4.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><span class="kind">깃허브 ↗</span><span class="value">github.com/mvanhorn/last30days-skill</span></span>
+      </a>
+      <p class="where">따로 깔 때: 클로드 코드 입력창에 한 줄씩</p>
+      <div class="prompt" data-prompt>
+        <div class="prompt-bar">
+          <span class="prompt-label">클로드 코드 입력창</span>
+          <button type="button" class="copy" data-copy>복사하기</button>
+        </div>
+<pre class="cmd" data-pane="ko">/plugin marketplace add mvanhorn/last30days-skill
+/plugin install last30days</pre>
+      </div>
+      <ul class="tips">
+        <li>클로드 코드가 없으면 claude.ai 웹에서도 돼요. <a href="https://github.com/mvanhorn/last30days-skill/releases/latest/download/last30days.skill" class="link-draw">last30days.skill 파일</a>을 받아 claude.ai › 사용자 지정(Customize) › 스킬 › + › 스킬 업로드로 올려요.</li>
+        <li>레딧·해커뉴스는 키 없이 돼요. X(트위터)처럼 일부 출처는 API 키나 계정 연결이 있어야 결과에 들어가요.</li>
+      </ul>
+    </section>
+
+    <!-- ③ humanizer -->
+    <section class="sk" id="hum">
+      <div class="sk-top"><span class="sk-num">3</span><h3>humanizer</h3><span class="by">blader</span></div>
+      <p class="one">영어 글에서 AI가 쓴 티를 걷어내요</p>
+      <p>
+        AI 글에 자주 나오는 말버릇과 구조를 찾아서 사람이 쓴 것처럼 고쳐요. 고치지 말고 어디가 AI 같은지만 짚어 달라고 할 수도 있어요.
+        영어 캡션이나 소개 글을 올리기 전에 <span class="say">/humanizer</span> 뒤에 글을 붙여서 돌려요.
+      </p>
+      <div class="meta"><span class="chip">★ 8.1만</span><span class="chip">MIT 라이선스</span><span class="chip">명령어 /humanizer</span></div>
+      <a class="gh" href="https://github.com/blader/humanizer" target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M12 25.5c-4.8 1.6-4.8-2.4-6.4-3.2m12.8 6.4v-4.2c0-1.3.2-2-.6-2.8 3.7-.5 7.4-1.8 7.4-8a6.2 6.2 0 0 0-1.6-4.3 5.8 5.8 0 0 0-.2-4.3s-1.3-.4-4.3 1.6a14.8 14.8 0 0 0-8 0C8.1 4.7 6.8 5.1 6.8 5.1a5.8 5.8 0 0 0-.2 4.3A6.2 6.2 0 0 0 5 13.7c0 6.2 3.7 7.5 7.4 8-.8.8-.8 1.6-.6 2.8v4.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><span class="kind">깃허브 ↗</span><span class="value">github.com/blader/humanizer</span></span>
+      </a>
+      <p class="where">따로 깔 때: 클로드 코드 입력창에 한 줄씩</p>
+      <div class="prompt" data-prompt>
+        <div class="prompt-bar">
+          <span class="prompt-label">클로드 코드 입력창</span>
+          <button type="button" class="copy" data-copy>복사하기</button>
+        </div>
+<pre class="cmd" data-pane="ko">/plugin marketplace add blader/humanizer
+/plugin install humanizer@humanizer</pre>
+      </div>
+      <ul class="tips">
+        <li>클로드 코드 2.1.142 이상에서 돼요. 버전이 낮다고 나오면 터미널에서 <span class="say">npx skills add blader/humanizer --global --agent claude-code</span>로 깔아요.</li>
+        <li>원작자가 <b>영어 글용</b>이라고 밝힌 스킬이에요. 한국어 글에 쓰면 결과를 꼭 다시 읽어 보고, 원래 없던 내용이 들어갔는지도 확인해요.</li>
+      </ul>
+    </section>
+
+    <!-- ④ hyperframes -->
+    <section class="sk" id="hf">
+      <div class="sk-top"><span class="sk-num">4</span><h3>hyperframes</h3><span class="by">heygen-com</span></div>
+      <p class="one">말로 시키면 영상 그래픽을 만들어 MP4로 뽑아요</p>
+      <p>
+        헤이젠(HeyGen)이 공개한 무료 영상 도구예요. 클로드가 웹페이지처럼 화면을 짜고, 그걸 그대로 영상으로 뽑아요.
+        이 릴스의 자막·캡처 화면·움직이는 그래픽을 전부 이걸로 만들었어요. <span class="say">/hyperframes 10초짜리 세로 인트로 만들어 줘</span>처럼 써요. 플러그인으로 깔았으면 명령이 <span class="say">/hyperframes:hyperframes</span>예요.
+      </p>
+      <div class="meta"><span class="chip">★ 10.8만</span><span class="chip">Apache 2.0 라이선스</span><span class="chip">명령어 /hyperframes</span></div>
+      <a class="gh" href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M12 25.5c-4.8 1.6-4.8-2.4-6.4-3.2m12.8 6.4v-4.2c0-1.3.2-2-.6-2.8 3.7-.5 7.4-1.8 7.4-8a6.2 6.2 0 0 0-1.6-4.3 5.8 5.8 0 0 0-.2-4.3s-1.3-.4-4.3 1.6a14.8 14.8 0 0 0-8 0C8.1 4.7 6.8 5.1 6.8 5.1a5.8 5.8 0 0 0-.2 4.3A6.2 6.2 0 0 0 5 13.7c0 6.2 3.7 7.5 7.4 8-.8.8-.8 1.6-.6 2.8v4.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><span class="kind">깃허브 ↗</span><span class="value">github.com/heygen-com/hyperframes</span></span>
+      </a>
+      <p class="where">따로 깔 때: 터미널(윈도우 PowerShell, 맥 터미널)에 한 줄씩</p>
+      <div class="prompt" data-prompt>
+        <div class="prompt-bar">
+          <span class="prompt-label">터미널</span>
+          <button type="button" class="copy" data-copy>복사하기</button>
+        </div>
+<pre class="cmd" data-pane="ko">claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes</pre>
+      </div>
+      <ul class="tips">
+        <li>영상을 뽑으려면 <b>Node.js 22.19 이상</b>과 <b>FFmpeg</b>이 있어야 해요. <span class="say">hyperframes 쓸 준비 됐는지 확인하고 없는 것 깔아 줘</span>라고 하면 클로드가 확인하고, 허락을 받아 깔아요.</li>
+        <li>플러그인 대신 스킬로만 깔고 싶으면 터미널에 <span class="say">npx skills add heygen-com/hyperframes</span>를 치고 목록에서 <b>Core Skills</b>를 골라요. 이때 명령은 <span class="say">/hyperframes</span>예요.</li>
+      </ul>
+    </section>
+
+    <h2 id="tips">쓰는 팁</h2>
+    <ul class="tips">
+      <li><b>한 번에 다 쓰지 않아도 돼요.</b> 처음엔 <span class="say">/ig-profile</span> 하나만 돌려서 내 프로필 점수부터 보는 게 제일 쉬워요.</li>
+      <li>점수나 분석은 <b>기준표부터 보고</b> 믿어요. 서누도 릴스 10개로 본 결과라 확정이 아니라 참고로 써요.</li>
+      <li>같은 스킬을 두 가지 방법(/plugin과 npx)으로 깔면 목록에 두 번 떠요. 한 가지 방법으로만 깔아요.</li>
+      <li>스킬 넣는 법이 처음이면 <a href="/class/start/" class="link-draw">시작하기</a>의 '스킬 넣기'를 먼저 봐요.</li>
+    </ul>
+
+    <div class="next">
+      <a href="/class/" class="btn-ink-outline">← 자료실 목록</a>
+      <a href="https://www.instagram.com/sunwoolab.ai/" target="_blank" rel="noreferrer" class="btn-tang">@sunwoolab.ai 팔로우</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="outro">오늘도 다했서누. 다음에 봬요</p>
+    <p class="copyright">© 2026 서누랩 seonulab · AI로 다했서누</p>
+  </footer>
+
+  <script>
+    (function () {
+      function fallback(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      function copyText(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onDone).catch(function () { fallback(text); onDone(); });
+        } else { fallback(text); onDone(); }
+      }
+      document.querySelectorAll("[data-prompt]").forEach(function (box) {
+        var panes = box.querySelectorAll("[data-pane]");
+        var copyBtn = box.querySelector("[data-copy]");
+        var timer = null;
+        copyBtn.addEventListener("click", function () {
+          var vis = Array.prototype.find.call(panes, function (pn) { return !pn.hidden; });
+          copyText(vis.textContent.replace(/\r\n/g, "\n"), function () {
+            copyBtn.textContent = "복사 완료!";
+            copyBtn.classList.add("done");
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(function () { copyBtn.textContent = "복사하기"; copyBtn.classList.remove("done"); }, 1800);
+          });
+        });
+      });
+      // 상단 바: 설치 문장 바로 복사
+      var mainBtn = document.querySelector("[data-copy-main]");
+      var mainPre = document.querySelector("[data-main] pre");
+      if (mainBtn && mainPre) {
+        var label = mainBtn.querySelector("span"), t2 = null;
+        mainBtn.addEventListener("click", function () {
+          copyText(mainPre.textContent.replace(/\r\n/g, "\n"), function () {
+            label.textContent = "복사 완료!";
+            mainBtn.classList.add("done");
+            if (t2) clearTimeout(t2);
+            t2 = setTimeout(function () { label.textContent = "설치 문장 복사"; mainBtn.classList.remove("done"); }, 1800);
+          });
+        });
+      }
+      // 상단 바: 지금 읽는 구역 표시
+      var links = document.querySelectorAll(".lesson-bar .toc a");
+      var heads = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute("href")); });
+      function spy() {
+        var y = window.scrollY + 160, cur = -1;
+        heads.forEach(function (h, i) { if (h && h.offsetTop <= y) cur = i; });
+        links.forEach(function (a, i) { a.classList.toggle("on", i === cur); });
+        var toc = document.querySelector(".lesson-bar .toc");
+        if (cur < 0) { toc.scrollLeft = 0; return; }
+        var r = links[cur].getBoundingClientRect(), tr = toc.getBoundingClientRect();
+        if (r.left < tr.left) toc.scrollLeft += r.left - tr.left - 8;
+        else if (r.right > tr.right) toc.scrollLeft += r.right - tr.right + 8;
+      }
+      window.addEventListener("scroll", spy, {passive: true}); spy();
+    })();
+  </script>
+  <script>
+    // 휴대폰 메뉴: 항목을 누르거나 바깥을 누르면 닫기
+    (function () {
+      var m = document.querySelector(".mnav");
+      if (!m) return;
+      m.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { m.removeAttribute("open"); }); });
+      document.addEventListener("click", function (e) { if (m.open && !m.contains(e.target)) m.removeAttribute("open"); });
+    })();
+  </script>
+</body>
+</html>
