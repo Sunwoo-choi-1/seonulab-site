@@ -19,7 +19,7 @@
 - [7강 한 줄로 만드는 크리스마스 모션 배너](https://sunwoo-site.vercel.app/class/7/): 클로드 코드 한 줄로 움직이는 배너, 무료 깃허브 도구와 스킬 파일
 - [8강 말 한마디로 내 바탕화면에 앱 깔기](https://sunwoo-site.vercel.app/class/8/): 클로드에 말로 앱을 만들고 바탕화면에 설치하는 3단계
 - [9강 AI로 만든 홈페이지, 검색에 뜨게 하기](https://sunwoo-site.vercel.app/class/9/): 구글 서치콘솔·네이버 서치어드바이저 등록을 클로드 코드와 Aside로 하는 법
-- [인스타 운영, 클로드가 통째로: 서누가 쓰는 스킬 4개](https://sunwoo-site.vercel.app/class/insta/): instagram-agent-skill·last30days·humanizer·hyperframes 클로드 코드 설치법과 깃허브 링크, 한 번에 설치하는 문장
+- [인스타 운영, 클로드가 통째로: 직접 써본 검증된 스킬 4개](https://sunwoo-site.vercel.app/class/insta/): instagram-agent-skill·last30days·humanizer·hyperframes 클로드 코드 설치법과 깃허브 링크, 한 번에 설치하는 문장
 
 ## 스킬
 
