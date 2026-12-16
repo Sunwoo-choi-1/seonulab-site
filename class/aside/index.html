@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko" style="color-scheme: light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aside 설치하고 클로드 일 자동으로 돌리기 | AI로 다했서누 자료실</title>
+  <meta name="description" content="클로드가 내 브라우저에서 대신 클릭하고 입력하는 AI 브라우저 Aside. 윈도우·맥 설치, 클로드 코드 연결, 정해 둔 시간마다 일을 돌리는 루틴 설정까지." />
+  <meta property="og:title" content="Aside 설치하고 클로드 일 자동으로 돌리기 | AI로 다했서누" />
+  <meta property="og:description" content="Aside 설치, 클로드 코드 연결, 루틴으로 자동 실행하는 법." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://sunwoo-site.vercel.app/class/aside/" />
+  <link rel="canonical" href="https://sunwoo-site.vercel.app/class/aside/" />
+  <meta property="og:image" content="https://sunwoo-site.vercel.app/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sunwoo-site.vercel.app/assets/og-image.png" />
+  <link rel="icon" href="/assets/profile.jpg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/assets/class.css" />
+  <style>
+    .prompt pre.cmd { white-space: pre; overflow-x: auto; word-break: normal; }
+    @media (max-width: 640px) { .prompt pre.cmd { font-size: 13px; } }
+    .start-cta { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+                 margin: 28px 0 6px; padding: 16px 20px; border: 2px solid currentColor; border-radius: 8px; }
+    .start-cta span { font-size: 16px; }
+    @media (max-width: 640px) { .start-cta { flex-direction: column; align-items: stretch; text-align: center; } .start-cta .btn-tang { text-align: center; justify-content: center; } }
+    /* 단계 카드 */
+    .sk { margin-top: 1.5rem; background: #fff; border: 2px solid var(--ink); border-radius: 24px; padding: 1.5rem 1.5rem 1.25rem; }
+    @media (min-width: 640px) { .sk { padding: 2rem 2rem 1.5rem; } }
+    .sk-top { display: flex; align-items: center; gap: 0.75rem; }
+    .sk-num { display: inline-flex; width: 2.25rem; height: 2.25rem; flex: none; align-items: center; justify-content: center;
+              border-radius: 999px; background: var(--tangerine); color: #fff; font-weight: 800; }
+    .sk h3 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; }
+    .sk p { margin-top: 0.75rem; line-height: 1.7; color: rgba(30, 17, 8, 0.85); }
+    .sk .where { margin-top: 1.25rem; font-size: 0.875rem; font-weight: 800; color: var(--ink-70); }
+    .sk .where + .prompt { margin-top: 0.5rem; }
+    .sk .tips { margin-top: 0.875rem; }
+    .sk .tips li { font-size: 0.9375rem; }
+    .sk .compare { font-size: 0.9375rem; }
+    .path { font-weight: 800; }
+    .dl { margin-top: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.25rem; border-radius: 12px;
+          background: var(--ink); color: var(--cream); font-weight: 800; text-decoration: none; transition: transform 0.15s ease; }
+    .dl:hover { transform: translateY(-1px); }
+    .must { margin: 28px 0 0; padding: 16px 20px; border-radius: 8px; background: var(--tangerine); color: #fff; font-size: 17px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Aside 설치하고 클로드 일 자동으로 돌리기",
+    "description": "클로드가 내 브라우저에서 대신 클릭하고 입력하는 AI 브라우저 Aside. 윈도우·맥 설치, 클로드 코드 연결, 루틴 설정까지.",
+    "inLanguage": "ko",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "author": {
+      "@type": "Person",
+      "@id": "https://sunwoo-site.vercel.app/#person",
+      "name": "서누",
+      "url": "https://sunwoo-site.vercel.app/#about"
+    },
+    "publisher": {
+      "@id": "https://sunwoo-site.vercel.app/#person"
+    },
+    "isPartOf": {
+      "@id": "https://sunwoo-site.vercel.app/#website"
+    },
+    "mainEntityOfPage": "https://sunwoo-site.vercel.app/class/aside/",
+    "image": "https://sunwoo-site.vercel.app/assets/og-image.png"
+  }
+  </script>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a href="/" class="logo">
+        <img src="/assets/logo-face.png" alt="" width="36" height="36" />
+        <span>AI로 다했서누</span>
+      </a>
+      <nav class="site-nav">
+        <a href="/#about" class="link-draw">소개</a>
+        <a href="/class/" class="link-draw on">자료실</a>
+        <a href="/skills/" class="link-draw">스킬 모음</a>
+        <a href="/#contact" class="link-draw">연락처</a>
+      </nav>
+      <details class="mnav">
+        <summary aria-label="메뉴 열기"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>메뉴</summary>
+        <nav class="mnav-panel">
+          <a href="/#about">소개</a>
+          <a href="/class/" class="on">자료실</a>
+          <a href="/skills/">스킬 모음</a>
+          <a href="/#contact">연락처</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <div class="lesson-bar">
+    <div class="wrap">
+      <nav class="toc" aria-label="목차">
+        <a href="#need">준비물</a>
+        <a href="#s1">① 설치</a>
+        <a href="#s2">② 로그인</a>
+        <a href="#s3">③ 클로드 코드 연결</a>
+        <a href="#s4">④ 확인</a>
+        <a href="#routine">자동 실행(루틴)</a>
+        <a href="#tips">주의할 점</a>
+      </nav>
+      <div class="act">
+        <a class="act-btn" href="https://aside.com/download" target="_blank" rel="noreferrer"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9.5M6 8.75 10 12.5l4-3.75M4 16h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Aside 받기</span></a>
+      </div>
+    </div>
+  </div>
+
+  <main class="page">
+    <p class="crumb"><a href="/class/">자료실</a> › Aside 설치</p>
+    <div class="lesson-head">
+      <span class="lecture-num">AS</span>
+      <span class="lesson-meta">서누 · <time datetime="2026-12-16">2026년 12월 16일</time> 작성</span>
+    </div>
+    <h1 class="lesson-title">Aside 설치하고 <span class="hl-pen">클로드 일 자동으로 돌리기</span></h1>
+    <div class="lede">
+      <b>Aside</b>는 클로드가 내 브라우저에서 대신 클릭하고 입력하는 AI 브라우저예요. 내가 로그인해 둔 상태 그대로 일하고,
+      <b>루틴</b>을 만들어 두면 정해 둔 시간마다 같은 일을 알아서 돌려요. 저는 인스타 스킬을 이걸로 자동화하고 있어요.
+    </div>
+
+    <h2 id="need">준비물</h2>
+    <table class="compare">
+      <thead><tr><th>구분</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td><b>컴퓨터</b></td><td><b>윈도우 10(22H2 이상)·윈도우 11</b> 또는 <b>macOS 15 이상</b>.</td></tr>
+        <tr><td><b>클로드 코드</b></td><td>클로드 유료 구독(Pro 이상)에서 써요. 설치는 <a href="/class/start/" class="link-draw">시작하기</a>에 있어요.</td></tr>
+        <tr><td><b>Aside 계정</b></td><td>무료로 만들 수 있어요. 무료 플랜은 <b>주 125크레딧</b>, 루틴은 <b>3개까지</b> 켜 둘 수 있어요. 루틴을 더 쓰려면 Pro(월 20달러)예요. <a href="https://docs.aside.com/help/subscription" target="_blank" rel="noreferrer" class="link-draw" style="white-space:nowrap">요금 안내 ↗</a></td></tr>
+      </tbody>
+    </table>
+    <p class="note">요금과 크레딧은 12월 16일 Aside 도움말 기준이에요. 바뀔 수 있으니 요금 안내에서 한 번 더 확인해요.</p>
+
+    <!-- ① 설치 -->
+    <section class="sk" id="s1">
+      <div class="sk-top"><span class="sk-num">1</span><h3>Aside 받아서 설치</h3></div>
+      <p>공식 다운로드 페이지에서 내 컴퓨터에 맞는 파일을 받아요.</p>
+      <a class="dl" href="https://aside.com/download" target="_blank" rel="noreferrer">aside.com/download ↗</a>
+      <table class="compare">
+        <thead><tr><th>컴퓨터</th><th>설치하는 법</th></tr></thead>
+        <tbody>
+          <tr><td><b>윈도우</b></td><td>받은 설치 파일을 열고 안내대로 진행해요. 대부분의 윈도우 PC는 <b>x64</b>를 받으면 돼요.</td></tr>
+          <tr><td><b>맥</b></td><td>받은 파일(디스크 이미지)을 열고 Aside를 <b>응용 프로그램(Applications)</b> 폴더로 끌어다 놓은 뒤, 거기서 실행해요. M1 이후 맥은 <b>Apple Silicon(ARM64)</b>, 그 전 맥은 <b>Intel(x64)</b>이에요.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ② 로그인 -->
+    <section class="sk" id="s2">
+      <div class="sk-top"><span class="sk-num">2</span><h3>계정 만들고, 쓸 사이트에 로그인</h3></div>
+      <p>Aside를 열면 나오는 첫 화면에서 <b>Aside 계정을 만들거나 로그인</b>해요.</p>
+      <p>그다음 <b>Aside 브라우저로</b> 인스타그램처럼 클로드가 들어갈 사이트에 미리 로그인해 둬요. 클로드는 이 로그인 상태 그대로 일해요. 비밀번호를 클로드에게 알려 줄 필요가 없어요.</p>
+      <ul class="tips">
+        <li>Aside를 기본 브라우저로 쓰고 싶으면 <span class="path">설정(Settings) › General</span>에서 <b>Set as default</b>를 눌러요. 안 해도 돼요.</li>
+      </ul>
+    </section>
+
+    <!-- ③ 클로드 코드 연결 -->
+    <section class="sk" id="s3">
+      <div class="sk-top"><span class="sk-num">3</span><h3>클로드 코드와 연결</h3></div>
+      <p>클로드 코드가 Aside를 쓸 수 있게 두 가지를 해요. 둘 다 Aside 앱 안에서 눌러서 할 수 있어요.</p>
+      <table class="compare">
+        <thead><tr><th>할 일</th><th>누를 곳</th></tr></thead>
+        <tbody>
+          <tr><td><b>CLI 설치</b></td><td><span class="path">설정(Settings) › Developers</span>에서 CLI를 설치해요. 클로드 코드가 Aside에 일을 시킬 때 쓰는 연결 통로예요.</td></tr>
+          <tr><td><b>스킬 추가</b></td><td><span class="path">설정 › Developers › Skill &amp; MCP › Aside Skills</span>에서 <b>Add skill to…</b>를 누르고 <b>Claude Code</b>를 골라요.</td></tr>
+        </tbody>
+      </table>
+      <p class="where">스킬을 명령어로 넣고 싶으면: 터미널에 한 줄</p>
+      <div class="prompt" data-prompt>
+        <div class="prompt-bar">
+          <span class="prompt-label">터미널 (CLI 설치 뒤)</span>
+          <button type="button" class="copy" data-copy>복사하기</button>
+        </div>
+<pre class="cmd" data-pane="ko">aside skills install --target claude-code</pre>
+      </div>
+      <ul class="tips">
+        <li>처음 쓸 때 로그인하라고 나오면 터미널에 <span class="say">aside login</span>을 치고, Aside 설정의 <b>Devices(기기)</b> 화면에서 뜬 코드를 승인해요.</li>
+        <li>다 하고 나면 <b>클로드 코드를 한 번 껐다 켜요.</b> 그래야 Aside 스킬이 목록에 떠요.</li>
+      </ul>
+    </section>
+
+    <!-- ④ 확인 -->
+    <section class="sk" id="s4">
+      <div class="sk-top"><span class="sk-num">4</span><h3>잘 되는지 확인</h3></div>
+      <p>클로드 코드에 아래 문장을 넣어요. Aside 창이 열리고 클로드가 내 인스타그램에 들어가면 연결된 거예요.</p>
+      <div class="prompt" data-prompt>
+        <div class="prompt-bar">
+          <span class="prompt-label">클로드 코드에 붙여 넣기</span>
+          <button type="button" class="copy" data-copy>복사하기</button>
+        </div>
+<pre data-pane="ko">Aside로 내 인스타그램 <span class="blank">instagram.com/내계정</span> 에 들어가서 프로필 이름, 소개 글, 최근 게시물 3개를 알려 줘.</pre>
+      </div>
+    </section>
+
+    <h2 id="routine">정해 둔 시간마다 자동으로: 루틴</h2>
+    <p>Aside에서는 반복 작업을 <b>루틴(Routines)</b>이라고 불러요. 한 번 만들어 두면 매일·매주 정한 시간에 알아서 돌아요.</p>
+    <ol class="steps">
+      <li><span class="n"><i>1</i>루틴 만들기</span><p class="what"><span class="path">설정 › Routines</span>에서 <b>Create</b>를 눌러요. Aside 작업 창에서 "매주 월요일 9시에 이거 해 줘"처럼 말로 부탁해도 돼요.</p></li>
+      <li><span class="n"><i>2</i>내용 채우기</span><p class="what"><b>Title</b>(이름)과 <b>Prompt</b>(할 일)를 쓰고, <b>Repeat</b>에서 반복 주기(매일·평일·매주 등)와 시간을 골라요.</p></li>
+      <li><span class="n"><i>3</i>권한 고르기</span><p class="what"><b>Advanced</b>를 열면 <b>Permission</b>이 있어요. 처음엔 <b>Read only</b>(읽기만)나 <b>Guard</b>로 두고 결과만 받아 봐요.</p></li>
+      <li><span class="n"><i>4</i>먼저 한 번 돌려 보기</span><p class="what">루틴의 <b>⋯</b> 메뉴에서 <b>Run now</b>로 바로 돌려 보고, <b>Run history</b>에서 결과를 확인해요.</p></li>
+    </ol>
+    <div class="prompt" data-prompt>
+      <div class="prompt-bar">
+        <span class="prompt-label">루틴 Prompt 예시 (매주 월요일 오전 9시)</span>
+        <button type="button" class="copy" data-copy>복사하기</button>
+      </div>
+<pre data-pane="ko"><span class="blank">instagram.com/내계정</span> 에 들어가서 지난 7일 동안 올린 릴스의 조회수·좋아요·댓글 수를 표로 정리해 줘.
+평소보다 잘된 릴스와 덜 된 릴스를 골라서, 첫 화면에 뭐가 나왔는지도 같이 적어 줘.
+아무것도 올리거나 고치지 말고 정리만 해 줘.</pre>
+    </div>
+    <p class="note">루틴 Prompt는 그것만 읽고도 알 수 있게 써요. 내 계정 주소, 기간, 결과를 어떤 모양으로 받을지까지 넣어요.</p>
+
+    <h2 id="tips">주의할 점</h2>
+    <ul class="tips">
+      <li>루틴이 도는 시간에 <b>컴퓨터가 켜져 있고, 인터넷이 연결돼 있고, Aside가 열려 있어야</b> 해요.</li>
+      <li>무료 플랜은 루틴을 <b>3개까지</b> 켜 둘 수 있어요.</li>
+      <li>게시물 올리기처럼 되돌리기 어려운 일은 루틴에 맡기지 말고, 결과를 보고 내가 직접 해요.</li>
+      <li>더 자세한 설명은 Aside 도움말에 있어요. <a href="https://docs.aside.com/help/get-started" target="_blank" rel="noreferrer" class="link-draw">시작하기 ↗</a> · <a href="https://docs.aside.com/help/developers" target="_blank" rel="noreferrer" class="link-draw">CLI·스킬 연결 ↗</a> · <a href="https://docs.aside.com/help/automation" target="_blank" rel="noreferrer" class="link-draw">루틴 ↗</a></li>
+    </ul>
+
+    <div class="next">
+      <a href="/class/insta/" class="btn-ink-outline">← 인스타 스킬 3개</a>
+      <a href="https://www.instagram.com/sunwoolab.ai/" target="_blank" rel="noreferrer" class="btn-tang">@sunwoolab.ai 팔로우</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="outro">오늘도 다했서누. 다음에 봬요</p>
+    <p class="copyright">© 2026 서누랩 seonulab · AI로 다했서누</p>
+  </footer>
+
+  <script>
+    (function () {
+      function fallback(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      document.querySelectorAll("[data-prompt]").forEach(function (box) {
+        var pre = box.querySelector("[data-pane]");
+        var copyBtn = box.querySelector("[data-copy]");
+        var timer = null;
+        copyBtn.addEventListener("click", function () {
+          var text = pre.textContent.replace(/\r\n/g, "\n");
+          var done = function () {
+            copyBtn.textContent = "복사 완료!";
+            copyBtn.classList.add("done");
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(function () { copyBtn.textContent = "복사하기"; copyBtn.classList.remove("done"); }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text); done(); });
+          } else { fallback(text); done(); }
+        });
+      });
+      // 상단 바: 지금 읽는 구역 표시
+      var links = document.querySelectorAll(".lesson-bar .toc a");
+      var heads = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute("href")); });
+      function spy() {
+        var y = window.scrollY + 160, cur = -1;
+        heads.forEach(function (h, i) { if (h && h.offsetTop <= y) cur = i; });
+        links.forEach(function (a, i) { a.classList.toggle("on", i === cur); });
+        var toc = document.querySelector(".lesson-bar .toc");
+        if (cur < 0) { toc.scrollLeft = 0; return; }
+        var r = links[cur].getBoundingClientRect(), tr = toc.getBoundingClientRect();
+        if (r.left < tr.left) toc.scrollLeft += r.left - tr.left - 8;
+        else if (r.right > tr.right) toc.scrollLeft += r.right - tr.right + 8;
+      }
+      window.addEventListener("scroll", spy, {passive: true}); spy();
+    })();
+  </script>
+  <script>
+    // 휴대폰 메뉴: 항목을 누르거나 바깥을 누르면 닫기
+    (function () {
+      var m = document.querySelector(".mnav");
+      if (!m) return;
+      m.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { m.removeAttribute("open"); }); });
+      document.addEventListener("click", function (e) { if (m.open && !m.contains(e.target)) m.removeAttribute("open"); });
+    })();
+  </script>
+</body>
+</html>

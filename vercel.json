@@ -10,6 +10,7 @@
     { "source": "/class8", "destination": "/class/8/", "permanent": false },
     { "source": "/class9", "destination": "/class/9/", "permanent": false },
     { "source": "/insta", "destination": "/class/insta/", "permanent": false },
+    { "source": "/aside", "destination": "/class/aside/", "permanent": false },
     { "source": "/start", "destination": "/class/start/", "permanent": false }
   ]
 }
