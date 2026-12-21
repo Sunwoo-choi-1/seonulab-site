@@ -11,6 +11,7 @@
     { "source": "/class9", "destination": "/class/9/", "permanent": false },
     { "source": "/insta", "destination": "/class/insta/", "permanent": false },
     { "source": "/aside", "destination": "/class/aside/", "permanent": false },
-    { "source": "/start", "destination": "/class/start/", "permanent": false }
+    { "source": "/start", "destination": "/class/start/", "permanent": false },
+    { "source": "/muse", "destination": "/class/muse/", "permanent": false }
   ]
 }
