@@ -21,7 +21,7 @@
 - [9강 AI로 만든 홈페이지, 검색에 뜨게 하기](https://sunwoo-site.vercel.app/class/9/): 구글 서치콘솔·네이버 서치어드바이저 등록을 클로드 코드와 Aside로 하는 법
 - [인스타 운영, 클로드가 통째로: 직접 써본 검증된 스킬 3개](https://sunwoo-site.vercel.app/class/insta/): instagram-agent-skill·last30days·hyperframes 클로드 코드 설치법과 깃허브 링크, 한 번에 설치하는 문장, Aside로 자동화하기
 - [Aside 설치하고 클로드 일 자동으로 돌리기](https://sunwoo-site.vercel.app/class/aside/): 클로드가 내 브라우저에서 대신 일하는 AI 브라우저 Aside 설치, 클로드 코드 연결, 루틴으로 정해 둔 시간마다 자동 실행
-- [제품 사진 1장으로 광고 이미지 30장: 메타 뮤즈 프롬프트 30종](https://sunwoo-site.vercel.app/class/muse/): 제품 사진 1장과 명령어(/iceshot 등)로 3:4 광고용 제품 사진을 뽑는 프롬프트 30종, 구도별 예시와 ZIP 다운로드
+- [제품 사진 1장으로 광고 이미지 30장: 메타 뮤즈 프롬프트 30종](https://sunwoo-site.vercel.app/class/muse/): 제품 사진 1장과 명령어(/iceshot 등)로 3:4 광고용 제품 사진을 뽑는 프롬프트 30종, 구도별 예시와 30종 한 번에 복사하는 프롬프트(파일 다운로드 없이 모바일에서 바로)
 
 ## 스킬
 

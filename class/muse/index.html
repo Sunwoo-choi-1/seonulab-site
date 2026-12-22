@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>제품 사진 1장으로 광고 이미지 30장: 메타 뮤즈 프롬프트 30종 | AI로 다했서누 자료실</title>
-  <meta name="description" content="제품 사진 1장과 명령어 하나로 메타 뮤즈에서 3:4 광고용 제품 사진을 뽑는 프롬프트 30종. /iceshot·/mirrorshot·/skyshot 등 구도별 예시, 복사용 프롬프트, ZIP 다운로드." />
+  <meta name="description" content="제품 사진 1장과 명령어 하나로 메타 뮤즈에서 3:4 광고용 제품 사진을 뽑는 프롬프트 30종. /iceshot·/mirrorshot·/skyshot 등 구도별 예시, 30종 한 번에 복사하는 프롬프트." />
   <meta property="og:title" content="제품 사진 1장으로 광고 이미지 30장 | AI로 다했서누" />
   <meta property="og:description" content="메타 뮤즈에 넣는 제품 사진 프롬프트 30종. 명령어 하나에 구도 하나." />
   <meta property="og:type" content="article" />
@@ -39,6 +39,9 @@
     .prompt pre.en { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 0.8125rem; line-height: 1.65; word-break: normal; overflow-wrap: anywhere; }
     .mu-p .tips li { font-size: 0.9375rem; }
     code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; background: #fff; border: 1.5px solid var(--line); border-radius: 6px; padding: 0 0.3rem; overflow-wrap: anywhere; }
+    .split { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .split .copy { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
+    .split .copy.done { background: var(--cream); }
     .checks { margin-top: 1rem; list-style: none; display: grid; gap: 0.5rem; }
     .checks li { position: relative; padding-left: 2rem; font-size: 1rem; }
     .checks li::before { content: ""; position: absolute; left: 0; top: 0.2em; width: 1.125rem; height: 1.125rem; border: 2px solid var(--ink); border-radius: 4px; background: #fff; }
@@ -51,7 +54,7 @@
     "description": "제품 사진 1장과 명령어 하나로 메타 뮤즈에서 3:4 광고용 제품 사진을 뽑는 프롬프트 30종.",
     "inLanguage": "ko",
     "datePublished": "2026-12-21",
-    "dateModified": "2026-12-21",
+    "dateModified": "2026-12-22",
     "author": { "@type": "Person", "@id": "https://sunwoo-site.vercel.app/#person", "name": "서누", "url": "https://sunwoo-site.vercel.app/#about" },
     "publisher": { "@id": "https://sunwoo-site.vercel.app/#person" },
     "isPartOf": { "@id": "https://sunwoo-site.vercel.app/#website" },
@@ -95,7 +98,7 @@
         <a href="#check">검수 체크리스트</a>
       </nav>
       <div class="act">
-        <a class="act-btn" href="/downloads/muse-product-prompts-30.zip" download><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9.5M6 8.75 10 12.5l4-3.75M4 16h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ZIP 받기</span></a>
+        <a class="act-btn" href="#copy-all"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M13 4.5H5.5a1 1 0 0 0-1 1V13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>전체 복사</span></a>
       </div>
     </div>
   </div>
@@ -114,27 +117,35 @@
 
     <h2 id="how">쓰는 법</h2>
     <ol class="steps">
-      <li><span class="n"><i>1</i>ZIP 받기</span><p class="what">프롬프트 문서(MD)와 구도 참고용 예시 이미지 30장이 들어 있어요.</p></li>
-      <li><span class="n"><i>2</i>뮤즈에 같이 보내기</span><p class="what">받은 파일과 <b>제품 사진 1장</b>을 뮤즈에 함께 올려요. 배경이 깔끔하고 라벨이 정면으로 보이는 사진이 제일 잘 나와요.</p></li>
-      <li><span class="n"><i>3</i>문장 붙여 넣기</span><p class="what">30장을 다 뽑을 땐 아래 첫 번째 문장, 하나만 뽑을 땐 두 번째 문장을 보내요.</p></li>
+      <li><span class="n"><i>1</i>제품 사진 1장 준비</span><p class="what">배경이 깔끔하고 라벨이 정면으로 보이는 사진이 제일 잘 나와요.</p></li>
+      <li><span class="n"><i>2</i>프롬프트 복사</span><p class="what">30장을 다 뽑을 땐 아래 <b>30종 전부 복사</b>, 하나만 뽑을 땐 명령어 사진을 눌러 그 프롬프트를 복사해요.</p></li>
+      <li><span class="n"><i>3</i>뮤즈에 같이 보내기</span><p class="what"><b>제품 사진</b>을 올리고 복사한 프롬프트를 붙여 넣어 보내요. 파일 받을 필요 없이 폰에서 바로 돼요.</p></li>
       <li><span class="n"><i>4</i>결과 확인</span><p class="what">라벨 글자, 로고, 색이 원래 제품과 같은지 꼭 확인해요. 맨 아래 체크리스트를 쓰면 돼요.</p></li>
     </ol>
-    <a class="dl" href="/downloads/muse-product-prompts-30.zip" download>프롬프트 30종 ZIP 받기 <small>7MB</small></a>
 
-    <div class="prompt" data-prompt>
+    <div class="prompt" data-prompt data-bundle="1-30" id="copy-all">
       <div class="prompt-bar">
         <span class="prompt-label">30장 전부 뽑기</span>
-        <button type="button" class="copy" data-copy>복사하기</button>
+        <button type="button" class="copy" data-copy>30종 전부 복사</button>
       </div>
-<pre data-pane="ko">첨부한 MD 파일의 제품사진 프롬프트 30종을 전부 실행해줘.
-첨부한 제품 사진 1장을 기준 상품으로 써서, 1번부터 30번까지 이미지 30장을 다 뽑아줘.</pre>
+<pre data-pane="ko">첨부한 제품 사진 1장을 기준 상품으로 써서, 아래 제품사진 프롬프트를 1번부터 30번까지 전부 실행해줘. 이미지 30장을 다 뽑아줘.
+
+규칙
+1. 어떤 구도를 원하는지 되묻지 말고 전부 만들어줘.
+2. 모든 컷에서 첨부한 제품을 그대로 써줘. 패키지 형태, 로고, 글자, 일러스트, 색상, 비율을 바꾸지 마.
+3. 각 프롬프트는 그대로 쓰고, 프롬프트 속 reference image는 첨부한 제품 사진이야.
+4. 원료, 내용물, 메인 컬러는 패키지의 이름, 글자, 일러스트, 색상을 보고 판단해줘. 각 프롬프트 아래 주의사항도 적용하고, 제품에 안 맞는 소품은 주의사항대로 바꿔줘.
+5. 전부 3:4 세로로 만들어줘. 한 번에 다 못 만들면 나눠서 만들되, 중간에 멈추지 말고 끝까지 완성해줘.
+6. 이미지마다 01-stackshot처럼 번호와 명령어를 붙여줘.
+7. 다 만들면 라벨 오탈자, 제품 변형, 구도, 비율을 확인하고, 프롬프트와 다르게 나온 부분은 짧게 알려줘.
+
+(복사하면 이 아래에 프롬프트 30개가 이어 붙어요)</pre>
     </div>
-    <div class="prompt" data-prompt>
-      <div class="prompt-bar">
-        <span class="prompt-label">하나만 뽑기 (명령어만 바꿔요)</span>
-        <button type="button" class="copy" data-copy>복사하기</button>
-      </div>
-<pre data-pane="ko">첨부한 MD 파일에서 <span class="blank">/iceshot</span>만 실행해줘. 제품 사진은 첨부한 이미지야.</pre>
+    <p class="note">30개를 한 번에 복사하면 꽤 길어요. 뮤즈에 한 번에 안 들어가면 10개씩 나눠서 보내요.</p>
+    <div class="split" data-split>
+      <button type="button" class="copy" data-range="1-10">1~10번 복사</button>
+      <button type="button" class="copy" data-range="11-20">11~20번 복사</button>
+      <button type="button" class="copy" data-range="21-30">21~30번 복사</button>
     </div>
     <p class="note">아래 예시 속 제품은 전부 가상 제품이에요. 내 제품으로 뽑으면 구도는 그대로, 제품만 바뀌어요. AI로 만든 제품 컷이라 광고에 쓸 땐 실제 제품과 다른 데가 없는지 확인해요.</p>
 
@@ -174,7 +185,7 @@
     </div>
 
     <h2 id="prompts">프롬프트 30종</h2>
-    <p>ZIP 없이 쓰고 싶으면 프롬프트를 복사해서 제품 사진과 같이 넣어도 돼요. 프롬프트 아래 줄은 그 구도가 내 제품에 안 맞을 때 바꾸는 법이에요.</p>
+    <p>하나만 뽑을 땐 프롬프트를 복사해서 제품 사진과 같이 보내면 돼요. 프롬프트 아래 줄은 그 구도가 내 제품에 안 맞을 때 바꾸는 법이에요.</p>
     <section class="mu-p" id="p01">
       <div class="mu-head">
         <img src="/assets/muse/01-stackshot.webp" alt="" width="640" height="800" loading="lazy" />
@@ -799,7 +810,7 @@ Lighting: bright, direct midday sunlight, crisp highlights, frozen motion, vivid
     </section>
 
     <h2 id="check">검수 체크리스트</h2>
-    <ul class="checks"><li>30장이 전부 있는가</li><li>전부 3:4 세로인가</li><li>라벨 문구에 오탈자가 없는가</li><li>패키지 형태, 로고, 색상이 원본과 같은가</li><li>원료와 내용물이 제품과 맞는가</li><li>파일 이름에 번호와 명령어가 붙어 있는가</li><li>콘택트시트와 zip이 함께 전달됐는가</li></ul>
+    <ul class="checks"><li>30장이 전부 있는가</li><li>전부 3:4 세로인가</li><li>라벨 문구에 오탈자가 없는가</li><li>패키지 형태, 로고, 색상이 원본과 같은가</li><li>원료와 내용물이 제품과 맞는가</li><li>컷마다 번호와 명령어가 붙어 있는가</li></ul>
 
     <div class="next">
       <a href="/class/" class="btn-ink-outline">← 자료실</a>
@@ -821,17 +832,45 @@ Lighting: bright, direct midday sunlight, crisp highlights, frozen motion, vivid
         try { document.execCommand("copy"); } catch (e) {}
         document.body.removeChild(ta);
       }
+      var head = document.querySelector("#copy-all [data-pane]");
+      function bundle(from, to) {
+        var h = head.textContent.replace(/\r\n/g, "\n").replace(/\n*\(복사하면[^)]*\)\s*$/, "");
+        if (!(from === 1 && to === 30)) h = h.replace("1번부터 30번까지", from + "번부터 " + to + "번까지").replace("이미지 30장", "이미지 " + (to - from + 1) + "장");
+        var out = [h];
+        for (var i = from; i <= to; i++) {
+          var sec = document.getElementById("p" + (i < 10 ? "0" + i : i));
+          if (!sec) continue;
+          var t = "### " + i + ". " + sec.querySelector("h3").textContent + "\n" + sec.querySelector("pre").textContent.replace(/\r\n/g, "\n").trim();
+          var tips = sec.querySelectorAll(".tips li");
+          if (tips.length) t += "\n주의사항\n" + Array.prototype.map.call(tips, function (li) { return "- " + li.textContent.trim(); }).join("\n");
+          out.push(t);
+        }
+        return out.join("\n\n---\n\n");
+      }
+      function copyText(text, btn, label) {
+        var done = function () {
+          btn.textContent = "복사 완료!"; btn.classList.add("done");
+          setTimeout(function () { btn.textContent = label; btn.classList.remove("done"); }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text); done(); });
+        } else { fallback(text); done(); }
+      }
+      document.querySelectorAll("[data-range]").forEach(function (btn) {
+        var label = btn.textContent, r = btn.getAttribute("data-range").split("-");
+        btn.addEventListener("click", function () { copyText(bundle(+r[0], +r[1]), btn, label); });
+      });
       document.querySelectorAll("[data-prompt]").forEach(function (box) {
         var pre = box.querySelector("[data-pane]");
         var copyBtn = box.querySelector("[data-copy]");
-        var timer = null;
+        var timer = null, label = copyBtn.textContent;
         copyBtn.addEventListener("click", function () {
-          var text = pre.textContent.replace(/\r\n/g, "\n");
+          var text = box.hasAttribute("data-bundle") ? bundle(1, 30) : pre.textContent.replace(/\r\n/g, "\n");
           var done = function () {
             copyBtn.textContent = "복사 완료!";
             copyBtn.classList.add("done");
             if (timer) clearTimeout(timer);
-            timer = setTimeout(function () { copyBtn.textContent = "복사하기"; copyBtn.classList.remove("done"); }, 1800);
+            timer = setTimeout(function () { copyBtn.textContent = label; copyBtn.classList.remove("done"); }, 1800);
           };
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text); done(); });
