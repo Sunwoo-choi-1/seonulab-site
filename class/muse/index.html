@@ -40,9 +40,6 @@
     .mu-p .tips li { font-size: 0.9375rem; }
     code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; background: #fff; border: 1.5px solid var(--line); border-radius: 6px; padding: 0 0.3rem; overflow-wrap: anywhere; }
     .howto { margin-top: 1rem; font-size: 1.125rem !important; font-weight: 700; line-height: 1.6; }
-    .split { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .split .copy { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
-    .split .copy.done { background: var(--cream); }
     .checks { margin-top: 1rem; list-style: none; display: grid; gap: 0.5rem; }
     .checks li { position: relative; padding-left: 2rem; font-size: 1rem; }
     .checks li::before { content: ""; position: absolute; left: 0; top: 0.2em; width: 1.125rem; height: 1.125rem; border: 2px solid var(--ink); border-radius: 4px; background: #fff; }
@@ -121,7 +118,7 @@
 
     <div class="prompt" data-prompt data-bundle="1-30" id="copy-all">
       <div class="prompt-bar">
-        <span class="prompt-label">1. 프롬프트 전부 복사해서 뮤즈에 붙여넣기</span>
+        <span class="prompt-label">프롬프트 전부 복사해서 뮤즈에 붙여넣기</span>
         <button type="button" class="copy" data-copy>30종 전부 복사</button>
       </div>
 <pre data-pane="ko">아래 제품사진 프롬프트 30종을 명령어로 저장해줘. 명령어 하나에 프롬프트 하나씩, 다른 대화에서도 /iceshot처럼 치면 바로 쓸 수 있게 해줘. 지금은 이미지를 만들지 말고 저장만 해줘.
@@ -136,20 +133,6 @@
 - 만든 이미지는 라벨 오탈자, 제품 변형, 구도, 비율을 확인하고 보여줘.
 
 (복사하면 이 아래에 프롬프트 30개가 이어 붙어요)</pre>
-    </div>
-    <p class="note">30개를 한 번에 복사하면 꽤 길어요. 뮤즈에 한 번에 안 들어가면 10개씩 세 번 나눠 보내요. 세 번 다 보내면 30개가 전부 저장돼요.</p>
-    <div class="split" data-split>
-      <button type="button" class="copy" data-range="1-10">1~10번 복사</button>
-      <button type="button" class="copy" data-range="11-20">11~20번 복사</button>
-      <button type="button" class="copy" data-range="21-30">21~30번 복사</button>
-    </div>
-
-    <div class="prompt" data-prompt>
-      <div class="prompt-bar">
-        <span class="prompt-label">2. 제품 사진 1장 + 명령어 (한 장씩 테스트)</span>
-        <button type="button" class="copy" data-copy>복사하기</button>
-      </div>
-<pre data-pane="ko"><span class="blank">/iceshot</span></pre>
     </div>
     <p class="note">아래 예시 속 제품은 전부 가상 제품이에요. 내 제품으로 뽑으면 구도는 그대로, 제품만 바뀌어요. AI로 만든 제품 컷이라 광고에 쓸 땐 실제 제품과 다른 데가 없는지 확인해요.</p>
 
