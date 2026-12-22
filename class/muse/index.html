@@ -39,6 +39,7 @@
     .prompt pre.en { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 0.8125rem; line-height: 1.65; word-break: normal; overflow-wrap: anywhere; }
     .mu-p .tips li { font-size: 0.9375rem; }
     code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; background: #fff; border: 1.5px solid var(--line); border-radius: 6px; padding: 0 0.3rem; overflow-wrap: anywhere; }
+    .howto { margin-top: 1rem; font-size: 1.125rem !important; font-weight: 700; line-height: 1.6; }
     .split { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .split .copy { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
     .split .copy.done { background: var(--cream); }
@@ -116,24 +117,21 @@
     </div>
 
     <h2 id="how">쓰는 법</h2>
-    <ol class="steps">
-      <li><span class="n"><i>1</i>명령어 저장 (처음 한 번)</span><p class="what">아래 <b>30종 전부 복사</b>를 눌러 뮤즈에 붙여 넣어 보내요. 뮤즈가 프롬프트 30개를 <b>/iceshot</b> 같은 명령어로 저장해요. 한 번 저장하면 다른 대화에서도 계속 써요.</p></li>
-      <li><span class="n"><i>2</i>제품 사진 + 명령어</span><p class="what"><b>제품 사진 1장</b>을 올리고 <b>/iceshot</b>처럼 명령어만 보내면 그 구도로 한 장이 나와요. 배경이 깔끔하고 라벨이 정면으로 보이는 사진이 제일 잘 나와요.</p></li>
-      <li><span class="n"><i>3</i>결과 확인</span><p class="what">라벨 글자, 로고, 색이 원래 제품과 같은지 꼭 확인해요. 맨 아래 체크리스트를 쓰면 돼요.</p></li>
-    </ol>
+    <p class="howto">아래 프롬프트 전부를 뮤즈에 복사 붙여넣기 한 후<br />이미지 한 장을 주고 명령어를 치세요.</p>
 
     <div class="prompt" data-prompt data-bundle="1-30" id="copy-all">
       <div class="prompt-bar">
-        <span class="prompt-label">1. 명령어 30개 저장하기</span>
+        <span class="prompt-label">1. 프롬프트 전부 복사해서 뮤즈에 붙여넣기</span>
         <button type="button" class="copy" data-copy>30종 전부 복사</button>
       </div>
 <pre data-pane="ko">아래 제품사진 프롬프트 30종을 명령어로 저장해줘. 명령어 하나에 프롬프트 하나씩, 다른 대화에서도 /iceshot처럼 치면 바로 쓸 수 있게 해줘. 지금은 이미지를 만들지 말고 저장만 해줘.
 
 명령어 쓰는 법 (저장할 때 같이 적어둬)
-- 내가 제품 사진과 함께 명령어를 보내면, 그 명령어의 프롬프트로 3:4 세로 이미지 1장을 만들어줘.
+- 내가 제품 사진과 함께 명령어를 보내면, 그 명령어의 프롬프트로 이미지 1장만 만들어줘. 여러 장을 한 번에 만들지 말고, 명령어 하나에 한 장씩 만들어줘.
+- 비율은 기본 3:4 세로야. 내가 다른 비율(예: 1:1, 9:16)을 말하면 프롬프트 속 비율을 그걸로 바꿔서 만들어줘.
 - 제품 사진 없이 명령어만 오면 제품 사진 1장을 먼저 달라고 해줘.
 - 프롬프트는 그대로 쓰고, 프롬프트 속 reference image는 내가 보낸 제품 사진이야.
-- 패키지 형태, 로고, 글자, 일러스트, 색상, 비율을 바꾸지 마.
+- 패키지 형태, 로고, 글자, 일러스트, 색상, 제품 비율을 바꾸지 마.
 - 원료, 내용물, 메인 컬러는 패키지의 이름, 글자, 일러스트, 색상을 보고 판단하고, 프롬프트 아래 주의사항도 적용해줘. 제품에 안 맞는 소품은 주의사항대로 바꿔줘.
 - 만든 이미지는 라벨 오탈자, 제품 변형, 구도, 비율을 확인하고 보여줘.
 
@@ -148,17 +146,10 @@
 
     <div class="prompt" data-prompt>
       <div class="prompt-bar">
-        <span class="prompt-label">2. 한 장 뽑기 (제품 사진과 같이)</span>
+        <span class="prompt-label">2. 제품 사진 1장 + 명령어 (한 장씩 테스트)</span>
         <button type="button" class="copy" data-copy>복사하기</button>
       </div>
 <pre data-pane="ko"><span class="blank">/iceshot</span></pre>
-    </div>
-    <div class="prompt" data-prompt>
-      <div class="prompt-bar">
-        <span class="prompt-label">2. 30장 다 뽑기 (제품 사진과 같이)</span>
-        <button type="button" class="copy" data-copy>복사하기</button>
-      </div>
-<pre data-pane="ko">저장한 제품사진 명령어 30개를 1번부터 30번까지 전부 실행해줘. 첨부한 제품 사진을 기준 상품으로 써줘.</pre>
     </div>
     <p class="note">아래 예시 속 제품은 전부 가상 제품이에요. 내 제품으로 뽑으면 구도는 그대로, 제품만 바뀌어요. AI로 만든 제품 컷이라 광고에 쓸 땐 실제 제품과 다른 데가 없는지 확인해요.</p>
 
@@ -823,7 +814,7 @@ Lighting: bright, direct midday sunlight, crisp highlights, frozen motion, vivid
     </section>
 
     <h2 id="check">검수 체크리스트</h2>
-    <ul class="checks"><li>30장이 전부 있는가</li><li>전부 3:4 세로인가</li><li>라벨 문구에 오탈자가 없는가</li><li>패키지 형태, 로고, 색상이 원본과 같은가</li><li>원료와 내용물이 제품과 맞는가</li><li>컷마다 번호와 명령어가 붙어 있는가</li></ul>
+    <ul class="checks"><li>명령어의 구도대로 나왔는가</li><li>요청한 비율(기본 3:4 세로)인가</li><li>라벨 문구에 오탈자가 없는가</li><li>패키지 형태, 로고, 색상이 원본과 같은가</li><li>원료와 내용물이 제품과 맞는가</li><li>컷마다 번호와 명령어가 붙어 있는가</li></ul>
 
     <div class="next">
       <a href="/class/" class="btn-ink-outline">← 자료실</a>
