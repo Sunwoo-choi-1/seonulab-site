@@ -172,7 +172,7 @@
     </div>
 
     <h2 id="prompts">프롬프트 30종</h2>
-    <p>명령어를 저장하지 않고 한 번만 써 볼 땐, 프롬프트를 복사해서 제품 사진과 같이 보내도 돼요. 프롬프트 아래 줄은 그 구도가 내 제품에 안 맞을 때 바꾸는 법이에요.</p>
+    <p>원하는 프롬프트만 하나씩 복사해도 돼요. 복사하면 <b>그 명령어로 저장해 달라는 문장</b>이 앞에 같이 붙어서, 뮤즈에 붙여 넣고 나면 다음부터는 제품 사진과 명령어만 보내면 돼요. 프롬프트 아래 줄은 그 구도가 내 제품에 안 맞을 때 바꾸는 법이에요.</p>
     <section class="mu-p" id="p01">
       <div class="mu-head">
         <img src="/assets/muse/01-stackshot.webp" alt="" width="640" height="800" loading="lazy" />
@@ -820,19 +820,28 @@ Lighting: bright, direct midday sunlight, crisp highlights, frozen motion, vivid
         document.body.removeChild(ta);
       }
       var head = document.querySelector("#copy-all [data-pane]");
+      function headText() { return head.textContent.replace(/\r\n/g, "\n").replace(/\n*\(복사하면[^)]*\)\s*$/, ""); }
+      function secText(sec, i) {
+        var t = "### " + (i ? i + ". " : "") + sec.querySelector("h3").textContent + "\n" + sec.querySelector("pre").textContent.replace(/\r\n/g, "\n").trim();
+        var tips = sec.querySelectorAll(".tips li");
+        if (tips.length) t += "\n주의사항\n" + Array.prototype.map.call(tips, function (li) { return "- " + li.textContent.trim(); }).join("\n");
+        return t;
+      }
       function bundle(from, to) {
-        var h = head.textContent.replace(/\r\n/g, "\n").replace(/\n*\(복사하면[^)]*\)\s*$/, "");
+        var h = headText();
         if (!(from === 1 && to === 30)) h = h.replace("프롬프트 30종을", "프롬프트 " + from + "~" + to + "번을");
         var out = [h];
         for (var i = from; i <= to; i++) {
           var sec = document.getElementById("p" + (i < 10 ? "0" + i : i));
-          if (!sec) continue;
-          var t = "### " + i + ". " + sec.querySelector("h3").textContent + "\n" + sec.querySelector("pre").textContent.replace(/\r\n/g, "\n").trim();
-          var tips = sec.querySelectorAll(".tips li");
-          if (tips.length) t += "\n주의사항\n" + Array.prototype.map.call(tips, function (li) { return "- " + li.textContent.trim(); }).join("\n");
-          out.push(t);
+          if (sec) out.push(secText(sec, i));
         }
         return out.join("\n\n---\n\n");
+      }
+      function single(sec) {
+        var cmd = sec.querySelector("h3").textContent.trim(), h = headText();
+        var rules = h.slice(h.indexOf("명령어 쓰는 법"));
+        var top = "아래 프롬프트를 " + cmd + " 명령어로 저장해줘. 다른 대화에서도 " + cmd + "만 치면 바로 쓸 수 있게 해줘. 지금은 이미지를 만들지 말고 저장만 해줘.";
+        return top + "\n\n" + rules + "\n\n---\n\n" + secText(sec, 0);
       }
       function copyText(text, btn, label) {
         var done = function () {
@@ -852,7 +861,8 @@ Lighting: bright, direct midday sunlight, crisp highlights, frozen motion, vivid
         var copyBtn = box.querySelector("[data-copy]");
         var timer = null, label = copyBtn.textContent;
         copyBtn.addEventListener("click", function () {
-          var text = box.hasAttribute("data-bundle") ? bundle(1, 30) : pre.textContent.replace(/\r\n/g, "\n");
+          var sec = box.closest(".mu-p");
+          var text = box.hasAttribute("data-bundle") ? bundle(1, 30) : sec ? single(sec) : pre.textContent.replace(/\r\n/g, "\n");
           var done = function () {
             copyBtn.textContent = "복사 완료!";
             copyBtn.classList.add("done");
