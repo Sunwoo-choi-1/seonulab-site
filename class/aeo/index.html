@@ -55,6 +55,9 @@
     .dont .prompt { margin-top: 0.75rem; }
     .dont .tips { margin-top: 0.5rem; }
 
+    .start-cta { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 1.25rem 0 0; padding: 16px 20px; border: 2px solid var(--ink); border-radius: 16px; background: #fff; }
+    .start-cta span { font-size: 1rem; }
+    @media (max-width: 640px) { .start-cta { flex-direction: column; align-items: stretch; text-align: center; } .start-cta .btn-tang { justify-content: center; } }
     /* 핵심 한 줄 */
     .point { margin-top: 1.25rem; background: var(--ink); color: var(--cream); border-radius: 16px; padding: 1rem 1.25rem; font-weight: 700; font-size: 1.0625rem; line-height: 1.6; }
     .point b { color: var(--tangerine); }
@@ -123,7 +126,7 @@
         <a href="#check">3분 진단</a>
         <a href="#five">5가지 고치기</a>
         <a href="#platform">스마트스토어·쿠팡</a>
-        <a href="#claude">클로드에게 맡기기</a>
+        <a href="#claude">클로드 코드에 맡기기</a>
       </nav>
       <div class="act">
         <button type="button" class="act-btn" data-copy-main><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M13.5 4.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 4 13.5h.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>진단 프롬프트 복사</span></button>
@@ -247,7 +250,7 @@
         <dt>확인</dt>
         <dd>위 <a href="#check" class="link-draw">구글 리치 결과 테스트</a>에서 <b>제품 스니펫</b>이나 <b>판매자 등록정보</b>가 나오면 있는 거예요.</dd>
         <dt class="fix">고치기</dt>
-        <dd>직접 코드를 쓸 필요 없어요. 아래 <a href="#claude" class="link-draw">클로드에게 맡기기</a> 프롬프트로 넣어요.</dd>
+        <dd>직접 코드를 쓸 필요 없어요. 아래 <a href="#claude" class="link-draw">클로드 코드에 맡기기</a> 프롬프트로 넣어요.</dd>
       </dl>
       <details class="toggle">
         <summary>자세히: 왜 넣는지, 예시 코드</summary>
@@ -331,7 +334,7 @@
         <dt>확인</dt>
         <dd>위 <a href="#check" class="link-draw">진단 프롬프트</a>의 5번이 봐 줘요. 자사몰을 업체가 만들어 줬다면 <span class="say">AI 검색 로봇이 막혀 있나요?</span>라고 업체에 물어봐도 돼요.</dd>
         <dt class="fix">고치기</dt>
-        <dd>사이트의 <b>robots.txt</b>라는 파일에서 AI 검색 로봇을 열어 줘요. 아래 <a href="#claude" class="link-draw">클로드에게 맡기기</a> 프롬프트에 들어 있어요. 내가 안 막았어도 호스팅이나 보안 서비스 설정이 대신 막아 둔 경우가 있어요.</dd>
+        <dd>사이트의 <b>robots.txt</b>라는 파일에서 AI 검색 로봇을 열어 줘요. 아래 <a href="#claude" class="link-draw">클로드 코드에 맡기기</a> 프롬프트에 들어 있어요. 내가 안 막았어도 호스팅이나 보안 서비스 설정이 대신 막아 둔 경우가 있어요.</dd>
       </dl>
       <details class="toggle">
         <summary>자세히: 로봇 종류와 robots.txt 예시</summary>
@@ -421,8 +424,12 @@ Sitemap: https://내주소/sitemap.xml</pre>
       </div>
     </details>
 
-    <h2 id="claude">클로드에게 맡기기</h2>
-    <p>자사몰·홈페이지 파일이 있다면 클로드 코드를 <b>그 폴더에서 열고</b> 붙여 넣어요. 클로드 코드 설치는 <a href="/class/start/" class="link-draw">시작하기</a>에 있어요.</p>
+    <h2 id="claude">클로드 코드에 맡기기</h2>
+    <p>자사몰·홈페이지 파일이 있다면 클로드 코드를 <b>그 폴더에서 열고</b> 아래 프롬프트를 붙여 넣어요.</p>
+    <div class="start-cta">
+      <span>클로드 코드가 아직 없다면 <b>설치부터</b> 해요.</span>
+      <a href="/class/start/" class="btn-tang">시작하기: 클로드 코드 설치 →</a>
+    </div>
     <div class="prompt" data-prompt>
       <div class="prompt-bar">
         <span class="prompt-label">상세페이지 5가지 고치기 (자사몰용)</span>
