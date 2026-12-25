@@ -22,6 +22,7 @@
 - [인스타 운영, 클로드가 통째로: 직접 써본 검증된 스킬 3개](https://sunwoo-site.vercel.app/class/insta/): instagram-agent-skill·last30days·hyperframes 클로드 코드 설치법과 깃허브 링크, 한 번에 설치하는 문장, Aside로 자동화하기
 - [Aside 설치하고 클로드 일 자동으로 돌리기](https://sunwoo-site.vercel.app/class/aside/): 클로드가 내 브라우저에서 대신 일하는 AI 브라우저 Aside 설치, 클로드 코드 연결, 루틴으로 정해 둔 시간마다 자동 실행
 - [제품 사진 1장으로 광고 이미지 30장: 메타 뮤즈 프롬프트 30종](https://sunwoo-site.vercel.app/class/muse/): 제품 사진 1장과 명령어(/iceshot 등)로 3:4 광고용 제품 사진을 뽑는 프롬프트 30종, 구도별 예시와 30종 한 번에 복사하는 프롬프트(파일 다운로드 없이 모바일에서 바로)
+- [2027 상세페이지, 하면 안 되는 6가지](https://sunwoo-site.vercel.app/class/aeo/): 챗GPT·구글 AI가 상세페이지를 읽을 수 있는지 3분 진단법(구글 리치 결과 테스트, 소스 보기, robots.txt)과 통이미지·구조화된 데이터·제목 태그·클릭해야 뜨는 정보·질문과 답·AI 로봇 차단 6가지 고치는 법, 스마트스토어·쿠팡 셀러가 할 수 있는 것
 
 ## 스킬
 
