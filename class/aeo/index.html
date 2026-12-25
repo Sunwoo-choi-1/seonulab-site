@@ -33,6 +33,7 @@
     .dont { margin-top: 1.5rem; background: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 1.375rem 1.5rem 1.5rem; scroll-margin-top: 8.5rem; }
     .dont h3 { display: flex; align-items: flex-start; gap: 0.625rem; font-size: 1.25rem; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; }
     .dont h3 .x { flex: none; display: inline-flex; width: 2rem; height: 2rem; align-items: center; justify-content: center; border-radius: 999px; background: var(--tangerine); color: #fff; font-size: 0.9375rem; margin-top: 0.05rem; }
+    .dont .one { margin-top: 0.75rem; font-size: 1.0625rem; font-weight: 800; color: var(--ink); background: rgba(255, 106, 0, 0.12); border-radius: 10px; padding: 0.625rem 0.875rem; line-height: 1.5; }
     .dont dl { margin-top: 0.5rem; }
     .dont dt { margin-top: 1rem; display: inline-block; font-size: 0.8125rem; font-weight: 800; color: var(--cream); background: var(--ink); border-radius: 999px; padding: 0.125rem 0.625rem; }
     .dont dt.fix { background: var(--tangerine); color: var(--ink); }
@@ -203,6 +204,7 @@
 
     <section class="dont" id="d1">
       <h3><span class="x">1</span>설명·스펙표를 통이미지로 넣기</h3>
+      <p class="one">사이즈표를 사진으로만 넣으면, AI는 사이즈 정보가 없는 상품으로 봐요.</p>
       <dl>
         <dt>무슨 뜻</dt>
         <dd>소재, 사이즈표, 구성품, 사용법을 디자인 이미지 안에 글자로 박아 넣은 거예요. 한국 상세페이지 대부분이 이렇게 만들어져 있어요.</dd>
@@ -228,6 +230,7 @@
 
     <section class="dont" id="d2">
       <h3><span class="x">2</span>구조화된 데이터 비워두기</h3>
+      <p class="one">상품명·가격·재고를 로봇이 바로 읽는 라벨로 따로 달아 두는 거예요.</p>
       <dl>
         <dt>무슨 뜻</dt>
         <dd>
@@ -272,6 +275,7 @@
 
     <section class="dont" id="d3">
       <h3><span class="x">3</span>제목을 글씨 크기로만 구분하기</h3>
+      <p class="one">사람은 글씨 크기로, 로봇은 h1·h2 태그로 제목을 알아봐요.</p>
       <dl>
         <dt>무슨 뜻</dt>
         <dd>화면에서는 크고 굵어서 제목처럼 보이는데, 코드에서는 그냥 본문 한 줄인 거예요. 사람은 <b>글씨 크기</b>를 보고 제목인 줄 알지만, 로봇은 <b>태그</b>(<code>h1</code>, <code>h2</code>)를 보고 알아요.</dd>
@@ -305,6 +309,7 @@
 
     <section class="dont" id="d4">
       <h3><span class="x">4</span>핵심 정보를 클릭해야 뜨게 하기</h3>
+      <p class="one">눌러야 나오는 정보는, 누를 줄 모르는 로봇에게는 없는 정보예요.</p>
       <dl>
         <dt>무슨 뜻</dt>
         <dd>'상세정보 더보기', 탭, 접기 버튼을 눌러야 가격 조건·소재·사이즈·배송 정보가 나오는 구조예요.</dd>
@@ -322,6 +327,7 @@
 
     <section class="dont" id="d5">
       <h3><span class="x">5</span>질문 없이 감성 문구만 쓰기</h3>
+      <p class="one">손님은 AI에 질문으로 물어요. 답이 글자로 있어야 AI가 가져가요.</p>
       <dl>
         <dt>무슨 뜻</dt>
         <dd>"당신의 하루를 특별하게" 같은 문구는 가득한데, 손님이 실제로 묻는 질문의 답은 없는 상세페이지예요.</dd>
@@ -342,6 +348,7 @@
 
     <section class="dont" id="d6">
       <h3><span class="x">6</span>AI 로봇 막아 놓고 모르기</h3>
+      <p class="one">문을 잠가 두면 아무리 잘 꾸며도 AI 로봇이 들어와 읽을 수 없어요.</p>
       <dl>
         <dt>무슨 뜻</dt>
         <dd>사이트의 <code>robots.txt</code> 파일이 AI 로봇을 막고 있는데 주인은 모르는 경우예요. 내가 막지 않았어도 호스팅·쇼핑몰 플랫폼·보안 서비스 설정이 대신 막아 둔 경우가 있어요.</dd>
