@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>2027 상세페이지, 하면 안 되는 6가지: 3분 진단법과 고치는 법 | AI로 다했서누 자료실</title>
-  <meta name="description" content="챗GPT·구글 AI가 내 상세페이지를 읽을 수 있는지 3분 만에 진단하는 법(구글 리치 결과 테스트, 소스 보기, robots.txt)과 통이미지·구조화된 데이터·제목 태그·클릭해야 뜨는 정보·질문과 답·AI 로봇 차단 6가지를 고치는 법. 스마트스토어·쿠팡 셀러가 할 수 있는 것까지." />
-  <meta property="og:title" content="2027 상세페이지, 하면 안 되는 6가지 | AI로 다했서누" />
-  <meta property="og:description" content="AI가 내 상세페이지를 읽을 수 있는지 3분 진단법과 6가지 고치는 법. 스마트스토어·쿠팡 셀러용 정리 포함." />
+  <title>2027 상세페이지, 하면 안 되는 5가지: 3분 진단법과 고치는 법 | AI로 다했서누 자료실</title>
+  <meta name="description" content="챗GPT·구글 AI가 내 상세페이지를 읽을 수 있는지 구글 리치 결과 테스트로 3분 만에 진단하고, 통이미지·구조화된 데이터·클릭해야 뜨는 정보·질문과 답·AI 로봇 차단 5가지를 고치는 법. 스마트스토어·쿠팡 셀러가 할 수 있는 것까지." />
+  <meta property="og:title" content="2027 상세페이지, 하면 안 되는 5가지 | AI로 다했서누" />
+  <meta property="og:description" content="AI가 내 상세페이지를 읽을 수 있는지 3분 진단법과 5가지 고치는 법. 스마트스토어·쿠팡 셀러용 정리 포함." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://sunwoo-site.vercel.app/class/aeo/" />
   <link rel="canonical" href="https://sunwoo-site.vercel.app/class/aeo/" />
@@ -24,17 +24,29 @@
     @media (max-width: 640px) { .prompt pre.cmd { font-size: 12.5px; } }
     .compare td + td { word-break: keep-all; overflow-wrap: anywhere; }
     .compare td:first-child { white-space: normal; min-width: 6.5rem; }
-    code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.9em; background: #fff; border: 1.5px solid var(--line); border-radius: 6px; padding: 0 0.3rem; word-break: break-all; }
     .compare .if { display: inline-block; margin-top: 0.25rem; font-size: 0.875rem; color: var(--ink-70); }
     .robots td:first-child { word-break: break-word; }
+    code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.9em; background: #fff; border: 1.5px solid var(--line); border-radius: 6px; padding: 0 0.3rem; word-break: break-all; }
     .compare code { background: rgba(30, 17, 8, 0.05); }
 
-    /* 6가지 카드 */
+    /* 접기 */
+    .toggle { margin-top: 1rem; border: 2px solid var(--ink); border-radius: 16px; background: #fff; }
+    .toggle > summary { cursor: pointer; padding: 0.875rem 1.125rem; font-weight: 800; font-size: 0.9875rem; list-style: none; display: flex; align-items: center; gap: 0.5rem; }
+    .toggle > summary::-webkit-details-marker { display: none; }
+    .toggle > summary::before { content: "▸"; color: var(--tangerine); transition: transform 0.15s ease; }
+    .toggle[open] > summary::before { transform: rotate(90deg); }
+    .toggle .inner { padding: 0 1.125rem 1.125rem; }
+    .toggle .inner > p:first-child { margin-top: 0; }
+    .dont .toggle { border: 1.5px solid var(--line); background: rgba(30, 17, 8, 0.025); }
+    .dont .toggle .inner p { font-size: 1rem; }
+
+    /* 5가지 카드 */
     .dont { margin-top: 1.5rem; background: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 1.375rem 1.5rem 1.5rem; scroll-margin-top: 8.5rem; }
+    .dont .was { margin: 0 0 0.375rem; font-size: 0.8125rem !important; font-weight: 700; color: var(--ink-55) !important; }
     .dont h3 { display: flex; align-items: flex-start; gap: 0.625rem; font-size: 1.25rem; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; }
     .dont h3 .x { flex: none; display: inline-flex; width: 2rem; height: 2rem; align-items: center; justify-content: center; border-radius: 999px; background: var(--tangerine); color: #fff; font-size: 0.9375rem; margin-top: 0.05rem; }
     .dont .one { margin-top: 0.75rem; font-size: 1.0625rem; font-weight: 800; color: var(--ink); background: rgba(255, 106, 0, 0.12); border-radius: 10px; padding: 0.625rem 0.875rem; line-height: 1.5; }
-    .dont dl { margin-top: 0.5rem; }
+    .dont dl { margin-top: 0.25rem; }
     .dont dt { margin-top: 1rem; display: inline-block; font-size: 0.8125rem; font-weight: 800; color: var(--cream); background: var(--ink); border-radius: 999px; padding: 0.125rem 0.625rem; }
     .dont dt.fix { background: var(--tangerine); color: var(--ink); }
     .dont dd { margin-top: 0.375rem; font-size: 1rem; color: rgba(30, 17, 8, 0.85); }
@@ -43,27 +55,20 @@
     .dont .prompt { margin-top: 0.75rem; }
     .dont .tips { margin-top: 0.5rem; }
 
-    /* 보이는 모습 vs 코드 */
-    .vs { margin-top: 0.75rem; display: grid; gap: 0.75rem; }
-    @media (min-width: 640px) { .vs { grid-template-columns: 1fr 1fr; } }
-    .vs > div { border: 2px solid var(--line); border-radius: 14px; padding: 0.875rem 1rem; }
-    .vs .lab { font-size: 0.8125rem; font-weight: 800; color: var(--ink-55); }
-    .vs .look { margin-top: 0.375rem; font-size: 1.25rem; font-weight: 800; }
-    .vs .code { margin-top: 0.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.8125rem; background: rgba(30, 17, 8, 0.05); border-radius: 8px; padding: 0.5rem 0.625rem; word-break: break-all; }
-    .vs .bad .verdict { color: #b42318; }
-    .vs .good .verdict { color: #1a7f37; }
-    .vs .verdict { margin-top: 0.5rem; font-size: 0.875rem; font-weight: 800; }
-
     /* 핵심 한 줄 */
     .point { margin-top: 1.25rem; background: var(--ink); color: var(--cream); border-radius: 16px; padding: 1rem 1.25rem; font-weight: 700; font-size: 1.0625rem; line-height: 1.6; }
     .point b { color: var(--tangerine); }
+    /* 안내 상자 */
+    .notice { margin-top: 1.25rem; border: 2px dashed var(--tangerine); border-radius: 16px; background: #fff; padding: 1rem 1.25rem; }
+    .notice p { margin-top: 0.5rem !important; font-size: 1rem !important; }
+    .notice p:first-child { margin-top: 0 !important; }
   </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "2027 상세페이지, 하면 안 되는 6가지: 3분 진단법과 고치는 법",
-    "description": "챗GPT·구글 AI가 내 상세페이지를 읽을 수 있는지 3분 만에 진단하는 법과 6가지 고치는 법. 스마트스토어·쿠팡 셀러가 할 수 있는 것까지.",
+    "headline": "2027 상세페이지, 하면 안 되는 5가지: 3분 진단법과 고치는 법",
+    "description": "챗GPT·구글 AI가 내 상세페이지를 읽을 수 있는지 3분 만에 진단하는 법과 5가지 고치는 법. 스마트스토어·쿠팡 셀러가 할 수 있는 것까지.",
     "inLanguage": "ko",
     "datePublished": "2026-12-25",
     "dateModified": "2026-12-25",
@@ -116,7 +121,7 @@
       <nav class="toc" aria-label="목차">
         <a href="#why">왜 중요해요</a>
         <a href="#check">3분 진단</a>
-        <a href="#six">6가지 고치기</a>
+        <a href="#five">5가지 고치기</a>
         <a href="#platform">스마트스토어·쿠팡</a>
         <a href="#claude">클로드에게 맡기기</a>
       </nav>
@@ -132,89 +137,93 @@
       <span class="lecture-num">AI</span>
       <span class="lesson-meta">서누 · <time datetime="2026-12-25">2026년 12월 25일</time> 작성</span>
     </div>
-    <h1 class="lesson-title">2027 상세페이지, <span class="hl-pen">하면 안 되는</span> 6가지</h1>
+    <h1 class="lesson-title">2027 상세페이지, <span class="hl-pen">하면 안 되는</span> 5가지</h1>
 
     <div class="lede">
-      손님이 검색창에 상품명을 치는 대신, <b>챗GPT나 구글 AI에 "OO 추천해 줘"</b>라고 묻는 일이 늘고 있어요. AI는 답을 만들기 전에 로봇을 보내 페이지를 먼저 읽어요. 그런데 사람 눈에 예쁜 상세페이지가 <b>로봇 눈에는 텅 빈 페이지</b>일 때가 많아요.
-      이 페이지 순서대로 보면 돼요. 왜 중요한지 → 내 상세페이지 <b>3분 진단</b> → <b>6가지 고치는 법</b> → 스마트스토어·쿠팡 셀러라면.
+      손님이 검색창 대신 <b>챗GPT나 구글 AI에 "OO 추천해 줘"</b>라고 묻는 일이 늘고 있어요. AI는 답을 만들기 전에 로봇을 보내 페이지를 먼저 읽어요. 그런데 사람 눈에 예쁜 상세페이지가 <b>로봇 눈에는 텅 빈 페이지</b>일 때가 많아요.
+      순서대로 보면 돼요. 왜 중요한지 → <b>3분 진단</b> → <b>5가지 고치는 법</b> → 스마트스토어·쿠팡 셀러라면.
     </div>
 
     <h2 id="why">왜 중요해요</h2>
     <p><b>로봇은 이미지 속 글자를 제대로 읽지 못해요.</b></p>
-    <p>AI 검색은 사람처럼 화면을 보고 판단하지 않아요. <b>로봇이 읽어 간 글자</b>를 근거로 답을 만들어요.</p>
-    <ul class="tips">
-      <li><b>구글 AI 개요·AI 모드</b>: 구글 검색 색인에서 관련 페이지를 찾아 그 내용으로 답을 만들고, 근거 페이지 링크를 붙여요. 질문 하나를 여러 개의 작은 질문으로 쪼개서 찾아보기도 해요.</li>
-      <li><b>챗GPT 검색</b>: 오픈AI의 검색 로봇(OAI-SearchBot)이 읽을 수 있는 페이지만 답에 나와요. 이 로봇을 막은 사이트는 챗GPT 검색 답변에 나오지 않는다고 오픈AI가 안내하고 있어요.</li>
-    </ul>
+    <p>AI 검색은 사람처럼 화면을 보고 판단하지 않아요. <b>로봇이 읽어 간 글자</b>를 근거로 답을 만들어요. 상세페이지가 통이미지면, AI가 내 상품을 추천하고 싶어도 근거로 쓸 글자가 없어요.</p>
+    <details class="toggle">
+      <summary>AI 검색은 어떻게 답을 만들까?</summary>
+      <div class="inner">
+        <ul class="tips">
+          <li><b>구글 AI 개요·AI 모드</b>: 구글 검색 색인에서 관련 페이지를 찾아 그 내용으로 답을 만들고, 근거 페이지 링크를 붙여요. 질문 하나를 여러 개의 작은 질문으로 쪼개서 찾아보기도 해요.</li>
+          <li><b>챗GPT 검색</b>: 오픈AI의 검색 로봇(OAI-SearchBot)이 읽을 수 있는 페이지만 답에 나와요. 이 로봇을 막은 사이트는 챗GPT 검색 답변에 나오지 않는다고 오픈AI가 안내하고 있어요.</li>
+          <li><b>버튼 뒤에 숨은 내용</b>: 버셀(Vercel) 분석에 따르면 챗GPT·클로드·퍼플렉시티 로봇은 페이지를 처음 열 때 받은 내용만 읽고, 버튼을 눌러야 불러오는 내용은 못 봐요. 구글 로봇은 읽어요.</li>
+          <li><b>참고</b>: 구글은 "AEO·GEO가 따로 있는 게 아니라 결국 SEO"라고 공식 문서에 적어 두었어요. 아래 5가지는 꼼수가 아니라 <b>로봇이 내 상품 정보를 읽을 수 있게 하는 기본기</b>예요.</li>
+        </ul>
+      </div>
+    </details>
 
     <h2 id="check">내 상세페이지 3분 진단</h2>
-    <p>PC 크롬에서 내 상세페이지를 열어 두고 따라 해요. 네 가지를 보면 6가지 중 어디가 걸리는지 대부분 나와요.</p>
+    <p>두 가지만 하면 돼요. 어려운 건 AI에게 맡겨요.</p>
     <ol class="steps">
       <li>
         <span class="n"><i>1</i>구글 리치 결과 테스트</span>
-        <p class="what">상세페이지 주소를 넣고 <b>URL 테스트</b>. 결과에 <b>제품 스니펫</b>이나 <b>판매자 등록정보</b>가 나오면 구조화된 데이터가 있는 거예요. "감지된 항목 없음"이면 없는 거예요.</p>
-        <p class="ex">걸리는 항목: 2번 구조화된 데이터<br><a href="https://search.google.com/test/rich-results" target="_blank" rel="noreferrer" class="link-draw">search.google.com/test/rich-results ↗</a></p>
+        <ol class="mini">
+          <li>내 상세페이지 주소를 복사해요.</li>
+          <li>아래 링크를 열고 주소를 붙여 넣은 다음 <b>URL 테스트</b>를 눌러요.</li>
+          <li>1~2분 기다리면 결과가 나와요.</li>
+        </ol>
+        <p class="what"><b>제품 스니펫</b>이나 <b>판매자 등록정보</b>가 보이면 통과예요. <b>"감지된 항목 없음"</b>이면 2번 구조화된 데이터가 없는 거예요.</p>
+        <p class="ex"><a href="https://search.google.com/test/rich-results" target="_blank" rel="noreferrer" class="link-draw">search.google.com/test/rich-results ↗</a></p>
       </li>
       <li>
-        <span class="n"><i>2</i>소스 보기 + 찾기</span>
-        <p class="what">상세페이지에서 <b>Ctrl+U</b>(맥은 Cmd+Option+U)를 누르면 로봇이 처음 받는 HTML이 열려요. 거기서 <b>Ctrl+F</b>로 소재, 사이즈, 용량처럼 상세페이지에 있는 단어를 찾아요.</p>
-        <p class="ex">안 나오면: 이미지 속 글자(1번)거나 눌러야 불러오는 정보(4번)예요.</p>
-      </li>
-      <li>
-        <span class="n"><i>3</i>제목 태그 찾기</span>
-        <p class="what">같은 소스 화면에서 <code>&lt;h1</code>, <code>&lt;h2</code>를 찾아요. 상품명이 h1에, 섹션 제목(소재·사이즈·배송 등)이 h2에 있어야 해요.</p>
-        <p class="ex">안 나오거나 엉뚱한 글자가 들어 있으면: 3번 제목을 글씨 크기로만 구분한 거예요.</p>
-      </li>
-      <li>
-        <span class="n"><i>4</i>robots.txt 열기</span>
-        <p class="what">주소창에 <code>내주소/robots.txt</code>를 쳐요. <b>OAI-SearchBot</b>, <b>GPTBot</b>, <b>ClaudeBot</b>, <b>PerplexityBot</b> 아래나 <code>User-agent: *</code> 아래에 <code>Disallow: /</code>가 있으면 막혀 있는 거예요.</p>
-        <p class="ex">걸리는 항목: 6번 AI 로봇 차단. 스마트스토어 주소면 <a href="https://smartstore.naver.com/robots.txt" target="_blank" rel="noreferrer" class="link-draw">smartstore.naver.com/robots.txt ↗</a></p>
+        <span class="n"><i>2</i>나머지는 AI에게</span>
+        <p class="what">아래 프롬프트를 복사해서 <b>웹 검색을 켠</b> 챗GPT나 클로드에 붙여 넣어요. <b>주황색 칸</b>에 내 상세페이지 주소만 넣으면 5가지를 한 번에 봐 줘요.</p>
+        <p class="ex">AI가 직접 페이지를 열어 보고 판단하는 거라 틀릴 수 있어요. 큰 방향을 잡는 용도로 써요.</p>
       </li>
     </ol>
-    <p>5번 질문과 답은 도구로 못 봐요. 손님 문의나 리뷰에서 자주 나오는 질문 5개를 적고, 상세페이지에 그 답이 <b>글자로</b> 있는지 직접 확인해요.</p>
-
-    <p>하나씩 보기 귀찮으면 <b>웹 검색을 켠</b> 클로드나 챗GPT에 붙여 넣어요. <b>주황색 칸만</b> 바꿔 쓰세요.</p>
     <div class="prompt" data-prompt data-main>
       <div class="prompt-bar">
-        <span class="prompt-label">상세페이지 6가지 진단</span>
+        <span class="prompt-label">상세페이지 5가지 진단</span>
         <button type="button" class="copy" data-copy>복사하기</button>
       </div>
-<pre data-pane="ko">너는 상품 상세페이지가 AI 검색(챗GPT 검색, 구글 AI 개요)에서 읽히는지 점검하는 담당자야. 아래 상세페이지를 직접 열어 보고 6가지를 확인해 줘.
+<pre data-pane="ko">너는 상품 상세페이지가 AI 검색(챗GPT 검색, 구글 AI 개요)에서 읽히는지 점검하는 담당자야. 아래 상세페이지를 직접 열어 보고 5가지를 확인해 줘. 나는 개발을 모르니까 쉬운 말로 설명해 줘.
 
 [상세페이지 주소] <span class="blank">https://내 상세페이지 주소</span>
-[판매처] <span class="blank">자사몰 / 스마트스토어 / 쿠팡 / 기타</span>
 
 [확인할 것]
-1. 통이미지: 소재·사이즈·구성·사용법 같은 정보가 HTML 글자로 있는지, 이미지 안에만 있는지
-2. 구조화된 데이터: Product JSON-LD가 있는지, 상품명·이미지·가격·재고가 들어 있고 화면 내용과 같은지
-3. 제목 태그: 상품명이 h1인지, 섹션 제목이 h2인지, 글씨 크기로만 구분했는지
-4. 클릭해야 뜨는 정보: 탭·더보기 안의 핵심 정보가 처음 받은 HTML에 들어 있는지
-5. 질문과 답: 손님이 실제로 물을 만한 질문(사이즈, 세탁·보관, 배송, 교환 등)의 답이 글자로 있는지
-6. AI 로봇: 사이트 /robots.txt에서 OAI-SearchBot, GPTBot, ClaudeBot, PerplexityBot, 전체(*)를 막는 줄이 있는지
+1. 글자: 소재·사이즈·구성·사용법 같은 정보가 페이지에 글자로 있는지, 이미지 안에만 있는지
+2. 구조화된 데이터: Product JSON-LD가 있는지, 상품명·이미지·가격·재고가 들어 있는지
+3. 핵심 정보: 가격 조건·소재·사이즈·배송 정보가 버튼을 누르지 않아도 페이지에 들어 있는지
+4. 질문과 답: 손님이 물을 만한 질문(사이즈, 세탁·보관, 배송, 교환)의 답이 글자로 있는지
+5. AI 로봇: 사이트 /robots.txt에서 OAI-SearchBot, GPTBot, ClaudeBot, PerplexityBot, 전체(*)를 막는 줄이 있는지
 
 [답변 형식]
-- 항목마다 정상 / 확인 필요 / 문제 중 하나로 적고, 근거(열어 본 주소, 찾은 코드나 문구)를 같이 적어 줘.
-- 문제면 고치는 법을 한 줄로. 스마트스토어·쿠팡처럼 판매자가 고칠 수 없는 항목은 "플랫폼 몫"이라고 적어 줘.
+- 항목마다 통과 / 확인 필요 / 문제 중 하나로 적고, 무엇을 보고 판단했는지 한 줄로 적어 줘.
+- 문제면 고치는 법을 한 줄로.
 - 페이지를 열지 못했거나 확인 못 한 건 지어내지 말고 "확인 못 함"이라고 적어 줘.</pre>
     </div>
-    <p class="note">스마트스토어·쿠팡 페이지는 자동 접속을 막아서 AI가 못 열 때가 많아요. 그럴 땐 위 네 단계를 직접 해 보세요.</p>
 
-    <h2 id="six">6가지, 하나씩 고치기</h2>
-    <p>항목마다 <b>무슨 뜻인지 → 왜 문제인지 → 확인하는 법 → 고치는 법</b> 순서예요.</p>
+    <div class="notice">
+      <p><b>스마트스토어·쿠팡 판매자라면 진단이 잘 안 될 수 있어요.</b></p>
+      <p>두 플랫폼은 AI 로봇과 자동 접속을 막아 두어서, AI가 상세페이지를 아예 못 여는 경우가 많아요. 결과가 나와도 구조화된 데이터나 로봇 차단처럼 <b>판매자가 고칠 수 없는 항목</b>이 대부분이에요.</p>
+      <p>판매자가 할 수 있는 것만 <a href="#platform" class="link-draw">스마트스토어·쿠팡 셀러라면</a>에 따로 정리했어요.</p>
+    </div>
+
+    <h2 id="five">5가지, 이렇게 고쳐요</h2>
+    <p>항목마다 쉬운 한 줄 → 확인하는 법 → 고치는 법 순서예요. 더 알고 싶으면 <b>자세히</b>를 눌러요.</p>
 
     <section class="dont" id="d1">
-      <h3><span class="x">1</span>설명·스펙표를 통이미지로 넣기</h3>
+      <p class="was">영상 속 ❌ 설명·스펙표를 통이미지로 넣기</p>
+      <h3><span class="x">1</span>상세 정보를 이미지 말고 글자로 넣기</h3>
       <p class="one">사이즈표를 사진으로만 넣으면, AI는 사이즈 정보가 없는 상품으로 봐요.</p>
       <dl>
-        <dt>무슨 뜻</dt>
-        <dd>소재, 사이즈표, 구성품, 사용법을 디자인 이미지 안에 글자로 박아 넣은 거예요. 한국 상세페이지 대부분이 이렇게 만들어져 있어요.</dd>
-        <dt>왜 문제</dt>
-        <dd>로봇이 확실하게 읽는 건 HTML 글자예요. 이미지 속 글자는 못 읽거나 잘못 읽을 수 있어요. 구글도 이미지가 무엇인지 알아낼 때 <b>alt 글과 이미지 주변의 글자</b>를 같이 본다고 안내해요. 사이즈표가 이미지 한 장이면, AI에게 이 상품은 사이즈 정보가 없는 상품이에요.</dd>
         <dt>확인</dt>
-        <dd>소스 보기(Ctrl+U) → Ctrl+F로 사이즈표 속 숫자나 소재 이름을 찾아요. 안 나오면 이미지 속 글자예요.</dd>
+        <dd>상세페이지에서 사이즈표나 소재 설명을 <b>마우스로 드래그</b>해 보세요(휴대폰은 꾹 누르기). 글자 하나하나가 선택되면 글자, 그림 전체가 잡히면 이미지예요.</dd>
         <dt class="fix">고치기</dt>
-        <dd>
-          <p>디자인 이미지는 <b>그대로 둬도 돼요.</b> 대신 같은 정보를 이미지 아래에 <b>글자로 한 번 더</b> 써요. 스펙은 표(<code>&lt;table&gt;</code>)로, 설명은 문장으로요. 이미지에는 <code>alt</code>로 짧은 설명을 달아요.</p>
+        <dd>디자인 이미지는 <b>그대로 둬도 돼요.</b> 소재·사이즈·구성·사용법을 이미지 아래에 <b>글자로 한 번 더</b> 써요.</dd>
+      </dl>
+      <details class="toggle">
+        <summary>자세히: 왜 그런지, 예시</summary>
+        <div class="inner">
+          <p>로봇이 확실하게 읽는 건 페이지에 들어 있는 글자예요. 이미지 속 글자는 못 읽거나 잘못 읽을 수 있어요. 구글도 이미지가 무엇인지 알아낼 때 <b>alt(이미지 설명 글)와 이미지 주변의 글자</b>를 같이 본다고 안내해요. 한국 상세페이지는 대부분 통이미지라, 글자만 추가해도 차이가 커요.</p>
+          <p>자사몰이면 스펙은 표로 넣고, 이미지에는 alt로 짧은 설명을 달아요.</p>
           <div class="prompt" data-prompt>
             <div class="prompt-bar"><span class="prompt-label">예시: 스펙을 글자 표로</span><button type="button" class="copy" data-copy>복사하기</button></div>
 <pre class="cmd" data-pane="ko">&lt;h2&gt;상품 정보&lt;/h2&gt;
@@ -224,29 +233,28 @@
   &lt;tr&gt;&lt;th&gt;세탁&lt;/th&gt;&lt;td&gt;찬물 단독 손세탁, 건조기 사용 불가&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;</pre>
           </div>
-        </dd>
-      </dl>
+        </div>
+      </details>
     </section>
 
     <section class="dont" id="d2">
-      <h3><span class="x">2</span>구조화된 데이터 비워두기</h3>
+      <p class="was">영상 속 ❌ 구조화된 데이터 비워두기</p>
+      <h3><span class="x">2</span>구조화된 데이터 넣기</h3>
       <p class="one">상품명·가격·재고를 로봇이 바로 읽는 라벨로 따로 달아 두는 거예요.</p>
       <dl>
         <dt>무슨 뜻</dt>
-        <dd>
-          <p><b>구조화된 데이터</b>는 상품명·가격·재고·브랜드·별점을 <b>로봇용 정해진 양식</b>으로 페이지 안에 적어 둔 거예요. 화면에는 안 보이고 코드 안에만 있어요. 양식은 schema.org라는 공통 규칙을 쓰고, 보통 JSON-LD라는 형식으로 넣어요.</p>
-          <p>상세페이지가 매장 진열대라면, 구조화된 데이터는 <b>상품에 붙은 바코드 라벨</b>이에요. 사람은 진열을 보고, 기계는 라벨을 찍어요.</p>
-        </dd>
-        <dt>왜 중요</dt>
-        <dd>
-          <p>라벨이 없으면 로봇은 페이지를 읽고 "이게 가격인가?" 하고 <b>추측</b>해야 해요. 라벨이 있으면 상품명·가격·재고를 바로 가져가요. 구글 검색 결과에 가격·재고·별점이 붙어 나오는 <b>리치 결과</b>도 이 데이터가 있어야 받을 수 있어요.</p>
-          <p>단, 구글은 구조화된 데이터가 AI 검색에 <b>필수는 아니라고</b> 했어요. 넣는다고 AI 답변에 바로 뜨는 건 아니에요. 그래도 리치 결과를 받을 수 있고 로봇이 상품 정보를 헷갈리지 않으니 넣어 두는 게 좋아요.</p>
-        </dd>
+        <dd>상세페이지가 매장 진열대라면, 구조화된 데이터는 <b>상품에 붙은 바코드 라벨</b>이에요. 사람은 진열을 보고, 기계는 라벨을 찍어요. 화면에는 안 보이고 페이지 코드 안에만 들어 있어요.</dd>
         <dt>확인</dt>
-        <dd>구글 리치 결과 테스트에 주소를 넣어요. <b>제품 스니펫</b>이나 <b>판매자 등록정보</b>가 잡히면 있는 거예요.</dd>
+        <dd>위 <a href="#check" class="link-draw">구글 리치 결과 테스트</a>에서 <b>제품 스니펫</b>이나 <b>판매자 등록정보</b>가 나오면 있는 거예요.</dd>
         <dt class="fix">고치기</dt>
-        <dd>
-          <p>페이지 <code>&lt;head&gt;</code>나 본문에 아래 같은 코드를 넣어요. <b>화면에 보이는 내용과 똑같이</b> 써야 해요. 구글 가이드라인은 페이지에서 안 보이는 내용을 데이터에 적지 말라고 해요. 리뷰 별점도 실제 리뷰가 페이지에 있을 때만 넣어요.</p>
+        <dd>직접 코드를 쓸 필요 없어요. 아래 <a href="#claude" class="link-draw">클로드에게 맡기기</a> 프롬프트로 넣어요.</dd>
+      </dl>
+      <details class="toggle">
+        <summary>자세히: 왜 넣는지, 예시 코드</summary>
+        <div class="inner">
+          <p>라벨이 없으면 로봇은 페이지를 읽고 "이게 가격인가?" 하고 <b>추측</b>해야 해요. 라벨이 있으면 상품명·가격·재고를 바로 가져가요. 구글 검색 결과에 가격·재고·별점이 붙어 나오는 <b>리치 결과</b>도 이게 있어야 받을 수 있어요.</p>
+          <p>단, 구글은 구조화된 데이터가 AI 검색에 <b>필수는 아니라고</b> 했어요. 넣는다고 AI 답변에 바로 뜨는 건 아니에요. 그래도 로봇이 상품 정보를 헷갈리지 않게 해 주니 넣어 두는 게 좋아요.</p>
+          <p>내용은 <b>화면에 보이는 것과 똑같이</b> 써야 해요. 구글 가이드라인은 페이지에서 안 보이는 내용을 데이터에 적지 말라고 해요. 리뷰 별점도 실제 리뷰가 페이지에 있을 때만 넣어요.</p>
           <div class="prompt" data-prompt>
             <div class="prompt-bar"><span class="prompt-label">예시: Product JSON-LD</span><button type="button" class="copy" data-copy>복사하기</button></div>
 <pre class="cmd" data-pane="ko">&lt;script type="application/ld+json"&gt;
@@ -268,93 +276,67 @@
 }
 &lt;/script&gt;</pre>
           </div>
-          <p>코드를 직접 쓸 필요는 없어요. 아래 <a href="#claude" class="link-draw">클로드에게 맡기기</a> 프롬프트에 들어 있어요.</p>
-        </dd>
-      </dl>
+        </div>
+      </details>
     </section>
 
     <section class="dont" id="d3">
-      <h3><span class="x">3</span>제목을 글씨 크기로만 구분하기</h3>
-      <p class="one">사람은 글씨 크기로, 로봇은 h1·h2 태그로 제목을 알아봐요.</p>
+      <p class="was">영상 속 ❌ 핵심 정보를 클릭해야 뜨게 하기</p>
+      <h3><span class="x">3</span>핵심 정보를 한 페이지에 다 보이게 담기</h3>
+      <p class="one">눌러야 나오는 정보는, 누를 줄 모르는 로봇에게는 없는 정보예요.</p>
       <dl>
-        <dt>무슨 뜻</dt>
-        <dd>화면에서는 크고 굵어서 제목처럼 보이는데, 코드에서는 그냥 본문 한 줄인 거예요. 사람은 <b>글씨 크기</b>를 보고 제목인 줄 알지만, 로봇은 <b>태그</b>(<code>h1</code>, <code>h2</code>)를 보고 알아요.</dd>
-        <dd>
-          <div class="vs">
-            <div class="bad">
-              <div class="lab">❌ 글씨만 키운 제목</div>
-              <div class="look">사이즈 안내</div>
-              <div class="code">&lt;p style="font-size:28px"&gt;사이즈 안내&lt;/p&gt;</div>
-              <div class="verdict">로봇: 본문 한 줄</div>
-            </div>
-            <div class="good">
-              <div class="lab">⭕ 제목 태그를 쓴 제목</div>
-              <div class="look">사이즈 안내</div>
-              <div class="code">&lt;h2&gt;사이즈 안내&lt;/h2&gt;</div>
-              <div class="verdict">로봇: 여기서부터 사이즈 이야기</div>
-            </div>
-          </div>
-        </dd>
-        <dt>왜 문제</dt>
-        <dd>
-          <p>로봇은 제목 태그로 <b>페이지 목차</b>를 파악하고, 어디부터 어디까지가 한 덩어리인지 나눠요. 제목 태그가 없으면 소재·사이즈·배송 이야기가 전부 한 덩어리 본문이 돼요. "이 셔츠 사이즈 어때?"라는 질문에 맞는 부분을 찾기 어려워지죠.</p>
-          <p>참고로 h1에 썼다고 점수를 더 주는 건 아니에요. 제목 태그는 <b>순위 점수가 아니라 목차 역할</b>이에요.</p>
-        </dd>
         <dt>확인</dt>
-        <dd>소스 보기(Ctrl+U)에서 <code>&lt;h1</code>, <code>&lt;h2</code>를 찾아요.</dd>
+        <dd>상세페이지를 열고 <b>아무것도 누르지 않은 상태</b>에서 가격 조건·소재·사이즈·배송·교환 정보가 보이는지 봐요. '더보기'나 탭을 눌러야 나오면 걸리는 거예요.</dd>
         <dt class="fix">고치기</dt>
-        <dd>상품명은 <b>h1 한 번</b>, 섹션 제목(상품 정보, 사이즈 안내, 배송·교환, 자주 묻는 질문)은 <b>h2</b>로 바꿔요. 보이는 모양은 CSS로 지금과 똑같이 유지할 수 있어요.</dd>
+        <dd>핵심 정보는 <b>펼친 상태로 위쪽에</b> 둬요. 디자인 때문에 꼭 접어야 하면 아래 '자세히'를 보세요.</dd>
       </dl>
+      <details class="toggle">
+        <summary>자세히: 접어 둬도 되는 경우</summary>
+        <div class="inner">
+          <p>접혀 있는 것 자체가 문제는 아니에요. 내용이 <b>처음부터 페이지 안에 들어 있고 접혀만 있으면</b> 로봇은 읽어요.</p>
+          <p>문제는 <b>눌러야 그때 불러오는</b> 경우예요. 챗GPT·클로드·퍼플렉시티 로봇은 버튼을 누르지 않아서, 그 내용이 처음부터 없는 페이지로 봐요. 자사몰이라면 내용이 페이지에 들어 있는 방식(<code>&lt;details&gt;</code> 같은)으로 접어요.</p>
+        </div>
+      </details>
     </section>
 
     <section class="dont" id="d4">
-      <h3><span class="x">4</span>핵심 정보를 클릭해야 뜨게 하기</h3>
-      <p class="one">눌러야 나오는 정보는, 누를 줄 모르는 로봇에게는 없는 정보예요.</p>
-      <dl>
-        <dt>무슨 뜻</dt>
-        <dd>'상세정보 더보기', 탭, 접기 버튼을 눌러야 가격 조건·소재·사이즈·배송 정보가 나오는 구조예요.</dd>
-        <dt>왜 문제</dt>
-        <dd>
-          <p>접혀 있는 것 자체가 문제는 아니에요. 내용이 <b>처음 받은 HTML 안에 들어 있고 접혀만 있으면</b> 로봇은 읽어요.</p>
-          <p>문제는 <b>눌러야 그때 서버에서 불러오는</b> 경우예요. 자바스크립트를 실행하지 않는 챗GPT·클로드·퍼플렉시티 로봇에게는 그 내용이 처음부터 없는 페이지예요.</p>
-        </dd>
-        <dt>확인</dt>
-        <dd>소스 보기(Ctrl+U) → Ctrl+F로 접힌 칸 안에 있는 문구를 찾아요. 나오면 괜찮고, 안 나오면 눌러야 불러오는 구조예요.</dd>
-        <dt class="fix">고치기</dt>
-        <dd>가격 조건, 소재, 사이즈, 배송·교환 같은 <b>핵심 정보는 펼친 상태로 위쪽에</b> 둬요. 꼭 접어야 하면 내용이 HTML에 들어 있는 방식(<code>&lt;details&gt;</code> 같은)으로 접어요.</dd>
-      </dl>
-    </section>
-
-    <section class="dont" id="d5">
-      <h3><span class="x">5</span>질문 없이 감성 문구만 쓰기</h3>
+      <p class="was">영상 속 ❌ 질문 없이 감성 문구만 쓰기</p>
+      <h3><span class="x">4</span>고객 질문과 답을 글자로 넣기</h3>
       <p class="one">손님은 AI에 질문으로 물어요. 답이 글자로 있어야 AI가 가져가요.</p>
       <dl>
-        <dt>무슨 뜻</dt>
-        <dd>"당신의 하루를 특별하게" 같은 문구는 가득한데, 손님이 실제로 묻는 질문의 답은 없는 상세페이지예요.</dd>
-        <dt>왜 문제</dt>
-        <dd>사람들은 AI에 <b>질문으로</b> 물어요. "건성 피부도 써도 돼?", "세탁기 돌려도 돼?", "키 160이면 M이야?" AI는 이런 질문에 답할 근거를 페이지에서 찾아요. 감성 문구는 분위기는 전하지만 <b>답의 근거</b>가 못 돼요.</dd>
         <dt>확인</dt>
         <dd>문의 게시판, 톡톡, 리뷰에서 자주 나오는 질문 5개를 적어요. 상세페이지에 각 질문의 답이 글자로 있는지 봐요.</dd>
         <dt class="fix">고치기</dt>
         <dd>
-          <p>감성 문구는 지우지 않아도 돼요. 그 아래에 <b>자주 묻는 질문</b> 섹션(h2)을 만들고, 질문과 답을 5~10개 글자로 써요. 답은 숫자와 조건으로 써요.</p>
+          <p>감성 문구는 지우지 않아도 돼요. 그 아래에 <b>자주 묻는 질문</b>을 만들고 질문과 답을 5~10개 써요. 답은 숫자와 조건으로요.</p>
           <ul class="tips">
             <li>❌ "누구에게나 잘 맞아요" → ⭕ "키 155~165cm, 55~66 사이즈는 M을 추천해요. 어깨 너비 48cm예요."</li>
-            <li>실제 손님 질문만 써요. 검색될 만한 질문을 지어내서 잔뜩 붙이는 건 구글이 스팸으로 봐요.</li>
           </ul>
         </dd>
       </dl>
+      <details class="toggle">
+        <summary>자세히: 왜 질문과 답일까</summary>
+        <div class="inner">
+          <p>사람들은 AI에 "건성 피부도 써도 돼?", "세탁기 돌려도 돼?", "키 160이면 M이야?"처럼 물어요. AI는 이런 질문에 답할 근거를 페이지에서 찾아요. "당신의 하루를 특별하게" 같은 문구는 분위기는 전하지만 <b>답의 근거</b>가 못 돼요.</p>
+          <p>실제 손님 질문만 써요. 검색될 만한 질문을 지어내서 잔뜩 붙이는 건 구글이 스팸으로 봐요.</p>
+        </div>
+      </details>
     </section>
 
-    <section class="dont" id="d6">
-      <h3><span class="x">6</span>AI 로봇 막아 놓고 모르기</h3>
+    <section class="dont" id="d5">
+      <p class="was">영상 속 ❌ AI 로봇 막아 놓고 모르기</p>
+      <h3><span class="x">5</span>AI 로봇이 들어오게 하기</h3>
       <p class="one">문을 잠가 두면 아무리 잘 꾸며도 AI 로봇이 들어와 읽을 수 없어요.</p>
       <dl>
-        <dt>무슨 뜻</dt>
-        <dd>사이트의 <code>robots.txt</code> 파일이 AI 로봇을 막고 있는데 주인은 모르는 경우예요. 내가 막지 않았어도 호스팅·쇼핑몰 플랫폼·보안 서비스 설정이 대신 막아 둔 경우가 있어요.</dd>
-        <dt>왜 문제</dt>
-        <dd>막힌 로봇은 페이지를 아예 못 읽어요. 1~5번을 다 고쳐도 소용없어요. 로봇마다 하는 일이 달라서, 무엇을 막고 무엇을 열지 구분해야 해요.</dd>
-        <dd>
+        <dt>확인</dt>
+        <dd>위 <a href="#check" class="link-draw">진단 프롬프트</a>의 5번이 봐 줘요. 자사몰을 업체가 만들어 줬다면 <span class="say">AI 검색 로봇이 막혀 있나요?</span>라고 업체에 물어봐도 돼요.</dd>
+        <dt class="fix">고치기</dt>
+        <dd>사이트의 <b>robots.txt</b>라는 파일에서 AI 검색 로봇을 열어 줘요. 아래 <a href="#claude" class="link-draw">클로드에게 맡기기</a> 프롬프트에 들어 있어요. 내가 안 막았어도 호스팅이나 보안 서비스 설정이 대신 막아 둔 경우가 있어요.</dd>
+      </dl>
+      <details class="toggle">
+        <summary>자세히: 로봇 종류와 robots.txt 예시</summary>
+        <div class="inner">
+          <p>로봇마다 하는 일이 달라요. <b>검색용 로봇은 열고</b>, 학습용 로봇은 원하는 대로 정하면 돼요. 학습을 막아도 검색에는 나올 수 있어요.</p>
           <table class="compare robots">
             <thead><tr><th>로봇 이름</th><th>하는 일 · 막으면</th></tr></thead>
             <tbody>
@@ -368,12 +350,6 @@
               <tr><td>PerplexityBot</td><td>퍼플렉시티 검색<br><span class="if">막으면: 퍼플렉시티 답변에 덜 나옴</span></td></tr>
             </tbody>
           </table>
-        </dd>
-        <dt>확인</dt>
-        <dd>주소창에 <code>내주소/robots.txt</code>. 위 로봇 이름 아래나 <code>User-agent: *</code> 아래에 <code>Disallow: /</code>가 있는지 봐요.</dd>
-        <dt class="fix">고치기</dt>
-        <dd>
-          <p><b>검색용 로봇은 열고</b>, 학습용 로봇은 원하는 대로 정해요. 학습을 막아도 검색에는 나올 수 있어요.</p>
           <div class="prompt" data-prompt>
             <div class="prompt-bar"><span class="prompt-label">예시: 검색은 열고 학습은 막는 robots.txt</span><button type="button" class="copy" data-copy>복사하기</button></div>
 <pre class="cmd" data-pane="ko"># AI 검색에는 나오게
@@ -399,32 +375,22 @@ Allow: /
 
 Sitemap: https://내주소/sitemap.xml</pre>
           </div>
-          <p class="note">오픈AI는 robots.txt를 바꾸고 검색에 반영되기까지 약 24시간 걸린다고 안내해요. 클라우드플레어 같은 보안 서비스를 쓰면 거기 AI 로봇 차단 설정도 같이 확인해요.</p>
-        </dd>
-      </dl>
+          <p class="note">직접 확인하려면 주소창에 <code>내주소/robots.txt</code>를 쳐서, 위 로봇 이름 아래나 <code>User-agent: *</code> 아래에 <code>Disallow: /</code>가 있는지 봐요. 오픈AI는 robots.txt를 바꾸고 반영되기까지 약 24시간 걸린다고 안내해요.</p>
+        </div>
+      </details>
     </section>
 
     <h2 id="platform">스마트스토어·쿠팡 셀러라면</h2>
-    <p>먼저 알아 둘 것. <b>두 곳 다 플랫폼이 AI 로봇을 직접 막아 두었어요.</b> 판매자가 바꿀 수 없어요.</p>
-    <ul class="tips">
-      <li><b>스마트스토어</b>: robots.txt에서 GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended 등 AI 로봇과 나머지 모든 로봇(*)을 막고, 구글 검색·이미지·쇼핑 로봇만 열어 두었어요. (2026년 12월 24일 직접 확인) 12월 2일에는 외부 AI 쇼핑 에이전트의 로그인도 막았어요.</li>
-      <li><b>쿠팡</b>: 구글·네이버·빙·다음 같은 검색 로봇에만 상품 경로를 열고, 챗GPT 로봇 3종(GPTBot, OAI-SearchBot, ChatGPT-User)과 나머지는 막았다는 분석이 있어요(2026년 10월 기준). 12월 4일부터는 약관에서 승인 없는 AI 에이전트·봇 접근을 금지했어요.</li>
-    </ul>
-    <p>그래서 이렇게 돼요.</p>
-    <ul class="tips">
-      <li><b>구글 검색과 구글 AI 개요</b>에는 나올 수 있어요. 구글 검색 로봇은 열려 있고, Google-Extended 차단은 검색에 영향이 없어요.</li>
-      <li><b>챗GPT·클로드·퍼플렉시티 검색</b>은 상품 페이지를 직접 못 읽어요. 그래도 챗GPT가 쿠팡 상품을 추천한 사례는 있어요. 오픈AI는 상품 정보를 데이터 제공처나 판매자 제출로도 받는다고 설명해요.</li>
-    </ul>
+    <p><b>두 곳 다 플랫폼이 AI 로봇을 직접 막아 두었어요.</b> 판매자가 바꿀 수 없어요. 그래도 구글 검색과 구글 AI 개요에는 나올 수 있어요. 구글 검색 로봇은 열어 두었거든요.</p>
 
     <table class="compare">
-      <thead><tr><th>6가지</th><th>스마트스토어·쿠팡 셀러</th></tr></thead>
+      <thead><tr><th>5가지</th><th>스마트스토어·쿠팡 셀러</th></tr></thead>
       <tbody>
-        <tr><td>1번 통이미지</td><td class="good">할 수 있어요. 상세설명에 글자 블록과 스펙을 글자로 같이 넣어요.</td></tr>
-        <tr><td>2번 구조화된 데이터</td><td>판매자가 직접 넣는 방법은 못 찾았어요. 플랫폼 몫이에요.</td></tr>
-        <tr><td>3번 제목 태그</td><td>플랫폼 몫이에요.</td></tr>
-        <tr><td>4번 클릭해야 뜨는 정보</td><td>플랫폼 몫이에요.</td></tr>
-        <tr><td>5번 질문과 답</td><td class="good">할 수 있어요. 상세설명에 자주 묻는 질문과 답을 글자로 써요.</td></tr>
-        <tr><td>6번 AI 로봇 차단</td><td>플랫폼이 이미 막았어요. 바꿀 수 없어요.</td></tr>
+        <tr><td>1. 글자로 넣기</td><td class="good">할 수 있어요. 상세설명에 스펙과 설명을 글자로 같이 넣어요.</td></tr>
+        <tr><td>2. 구조화된 데이터</td><td>판매자가 직접 넣는 방법은 못 찾았어요. 플랫폼 몫이에요.</td></tr>
+        <tr><td>3. 한 페이지에 담기</td><td>페이지 구조는 플랫폼 몫이에요.</td></tr>
+        <tr><td>4. 질문과 답</td><td class="good">할 수 있어요. 상세설명에 자주 묻는 질문과 답을 글자로 써요.</td></tr>
+        <tr><td>5. AI 로봇</td><td>플랫폼이 이미 막았어요. 바꿀 수 없어요.</td></tr>
       </tbody>
     </table>
 
@@ -432,23 +398,34 @@ Sitemap: https://내주소/sitemap.xml</pre>
     <ol class="steps">
       <li>
         <span class="n"><i>1</i>상품 정보 칸 꽉 채우기</span>
-        <p class="what">상품명, 속성, 옵션명, 태그를 정확하게 채워요. 쿠팡은 2026년 6월부터 <b>바코드·모델번호 같은 상품 식별번호</b>가 없으면 노출이 제한돼요. 네이버·쿠팡 자체 검색과 필터, 자체 AI가 이 칸들을 써요.</p>
-        <p class="ex">어떤 칸을 얼마나 중요하게 보는지는 공개된 적 없어요.</p>
+        <p class="what">상품명, 속성, 옵션명, 태그를 정확하게 채워요. 쿠팡은 2026년 6월부터 <b>바코드·모델번호 같은 상품 식별번호</b>가 없으면 노출이 제한돼요.</p>
       </li>
       <li>
         <span class="n"><i>2</i>진짜 리뷰 쌓기</span>
-        <p class="what">네이버 쇼핑의 AI 요약은 상품 등록 정보와 리뷰를 바탕으로 만들어진다고 알려져 있어요. 사이즈·사용감이 구체적으로 적힌 리뷰가 많을수록 AI가 쓸 재료가 많아져요.</p>
+        <p class="what">사이즈·사용감이 구체적으로 적힌 리뷰가 많을수록 플랫폼 AI가 쓸 재료가 많아져요.</p>
       </li>
     </ol>
 
-    <div class="point">챗GPT 같은 외부 AI에도 나오고 싶다면, 답은 <b>플랫폼 밖</b>에 있어요. 내 브랜드 페이지(자사몰)를 하나 만들어 6가지를 다 지키고, 거기서 스마트스토어·쿠팡으로 연결하는 거예요.</div>
-    <p>자사몰은 HTML을 내가 고칠 수 있어서 6가지를 다 할 수 있어요. 카페24·아임웹 같은 빌더도 상세설명 HTML 편집과 SEO 설정 메뉴가 있는 경우가 많아요. 상품을 구글에 더 많이 보이게 하고 싶다면 <b>구글 머천트 센터</b>에 상품을 등록하는 것도 방법이에요. 구글은 구조화된 데이터와 머천트 센터 피드를 같이 쓰는 게 가장 좋다고 안내해요.</p>
+    <div class="point">챗GPT 같은 외부 AI에도 나오고 싶다면, 답은 <b>플랫폼 밖</b>에 있어요. 내 브랜드 페이지(자사몰)를 하나 만들어 5가지를 다 지키고, 거기서 스마트스토어·쿠팡으로 연결하는 거예요.</div>
+
+    <details class="toggle">
+      <summary>자세히: 두 플랫폼이 막아 둔 것</summary>
+      <div class="inner">
+        <ul class="tips">
+          <li><b>스마트스토어</b>: robots.txt에서 GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended 등 AI 로봇과 나머지 모든 로봇(*)을 막고, 구글 검색·이미지·쇼핑 로봇만 열어 두었어요. (2026년 12월 24일 직접 확인) 12월 2일에는 외부 AI 쇼핑 에이전트의 로그인도 막았어요.</li>
+          <li><b>쿠팡</b>: 구글·네이버·빙·다음 같은 검색 로봇에만 상품 경로를 열고, 챗GPT 로봇 3종(GPTBot, OAI-SearchBot, ChatGPT-User)과 나머지는 막았다는 분석이 있어요(2026년 10월 기준). 12월 4일부터는 약관에서 승인 없는 AI 에이전트·봇 접근을 금지했어요.</li>
+          <li><b>그래도 챗GPT에 나온 사례</b>: 챗GPT가 쿠팡 상품을 추천한 사례가 있어요. 오픈AI는 상품 정보를 데이터 제공처나 판매자 제출로도 받는다고 설명해요.</li>
+          <li><b>자사몰</b>: 페이지를 내가 고칠 수 있어서 5가지를 다 할 수 있어요. 카페24·아임웹 같은 빌더도 상세설명 HTML 편집과 SEO 설정 메뉴가 있는 경우가 많아요. 구글에 상품을 더 보이게 하려면 <b>구글 머천트 센터</b> 등록도 방법이에요.</li>
+          <li>네이버·쿠팡이 상품 정보 칸을 얼마나 중요하게 보는지는 공개된 적 없어요. 위 내용은 공식 발표가 아니라 업계 설명을 바탕으로 했어요.</li>
+        </ul>
+      </div>
+    </details>
 
     <h2 id="claude">클로드에게 맡기기</h2>
     <p>자사몰·홈페이지 파일이 있다면 클로드 코드를 <b>그 폴더에서 열고</b> 붙여 넣어요. 클로드 코드 설치는 <a href="/class/start/" class="link-draw">시작하기</a>에 있어요.</p>
     <div class="prompt" data-prompt>
       <div class="prompt-bar">
-        <span class="prompt-label">상세페이지 6가지 고치기 (자사몰용)</span>
+        <span class="prompt-label">상세페이지 5가지 고치기 (자사몰용)</span>
         <button type="button" class="copy" data-copy>복사하기</button>
       </div>
 <pre data-pane="ko">내 상세페이지를 AI 검색이 읽을 수 있게 고쳐 줘. 보이는 디자인은 바꾸지 마.
@@ -456,34 +433,38 @@ Sitemap: https://내주소/sitemap.xml</pre>
 [상세페이지 파일 또는 주소] <span class="blank">파일 이름 / https://내 상세페이지 주소</span>
 [손님이 자주 묻는 질문] <span class="blank">예) 사이즈 추천, 세탁 방법, 배송 기간, 교환 조건</span>
 
-1. 이미지 안에만 있는 스펙·설명은 같은 내용을 HTML 글자와 표로 이미지 아래에 추가해 줘. 이미지에는 alt를 달아 줘. 이미지 속 글자를 정확히 못 읽겠으면 추측하지 말고 나한테 물어봐.
+1. 이미지 안에만 있는 스펙·설명은 같은 내용을 글자와 표로 이미지 아래에 추가해 줘. 이미지에는 alt를 달아 줘. 이미지 속 글자를 정확히 못 읽겠으면 추측하지 말고 나한테 물어봐.
 2. Product 구조화된 데이터(JSON-LD)를 넣어 줘. 상품명, 이미지, 설명, 브랜드, 가격, 통화(KRW), 재고를 화면에 보이는 내용과 똑같이. 리뷰 별점은 실제 리뷰가 페이지에 있을 때만.
-3. 상품명은 h1 하나, 섹션 제목은 h2로 바꿔 줘. 보이는 모양은 CSS로 그대로 유지해.
-4. 탭·더보기 안의 핵심 정보가 처음 HTML에 들어 있는지 보고, 눌러야 불러오는 방식이면 HTML에 들어 있는 방식으로 바꿔 줘.
-5. [손님이 자주 묻는 질문]으로 '자주 묻는 질문' h2 섹션을 만들어 줘. 답을 모르는 건 지어내지 말고 빈칸으로 두고 표시해 줘.
-6. robots.txt에서 Googlebot, OAI-SearchBot, Claude-SearchBot, PerplexityBot이 막혀 있지 않은지 확인해 줘. 학습용 로봇(GPTBot, ClaudeBot)을 막을지는 나한테 물어봐.
-7. 바꾸기 전에 바꿀 내용을 먼저 보여 줘. 끝나면 구글 리치 결과 테스트(search.google.com/test/rich-results)로 확인하는 법을 알려 줘.</pre>
+3. 탭·더보기 안의 핵심 정보가 처음부터 페이지에 들어 있는지 보고, 눌러야 불러오는 방식이면 페이지에 들어 있는 방식으로 바꿔 줘.
+4. [손님이 자주 묻는 질문]으로 '자주 묻는 질문' 섹션을 만들어 줘. 답을 모르는 건 지어내지 말고 빈칸으로 두고 표시해 줘.
+5. robots.txt에서 Googlebot, OAI-SearchBot, Claude-SearchBot, PerplexityBot이 막혀 있지 않은지 확인해 줘. 학습용 로봇(GPTBot, ClaudeBot)을 막을지는 나한테 물어봐.
+6. 바꾸기 전에 바꿀 내용을 먼저 보여 줘. 끝나면 구글 리치 결과 테스트(search.google.com/test/rich-results)로 확인하는 법을 알려 줘.</pre>
     </div>
     <ul class="tips">
-      <li><b>스마트스토어·쿠팡 셀러</b>라면 1번과 5번만 쓰면 돼요. 클로드에게 "상세설명에 넣을 스펙 표와 자주 묻는 질문 글을 써 줘"라고 하고, 결과를 상세설명 에디터에 글자로 붙여 넣어요.</li>
+      <li><b>스마트스토어·쿠팡 셀러</b>는 클로드나 챗GPT에 <span class="say">이 상품 상세설명에 넣을 스펙 표와 자주 묻는 질문 글을 써 줘</span>라고 하고, 결과를 상세설명 에디터에 글자로 붙여 넣어요.</li>
       <li>고친 다음엔 위 <a href="#check" class="link-draw">3분 진단</a>을 한 번 더 돌려 확인해요.</li>
     </ul>
 
-    <p class="source">
-      출처:
-      <a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noreferrer" class="link-draw">Google: 생성형 AI 검색 기능 최적화 ↗</a>
-      <a href="https://developers.google.com/search/docs/appearance/structured-data/product" target="_blank" rel="noreferrer" class="link-draw">Google: Product 구조화된 데이터 ↗</a>
-      <a href="https://developers.google.com/search/docs/appearance/structured-data/sd-policies" target="_blank" rel="noreferrer" class="link-draw">Google: 구조화된 데이터 일반 가이드라인 ↗</a>
-      <a href="https://developers.google.com/search/docs/appearance/google-images" target="_blank" rel="noreferrer" class="link-draw">Google: 이미지 SEO 권장사항 ↗</a>
-      <a href="https://developers.google.com/crawling/docs/google-extended" target="_blank" rel="noreferrer" class="link-draw">Google: Google-Extended ↗</a>
-      <a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="noreferrer" class="link-draw">Anthropic: 크롤러 안내 ↗</a>
-      <a href="https://platform.openai.com/docs/bots" target="_blank" rel="noreferrer" class="link-draw">OpenAI: 크롤러 안내 ↗</a>
-      <a href="https://vercel.com/blog/the-rise-of-the-ai-crawler" target="_blank" rel="noreferrer" class="link-draw">Vercel: The rise of the AI crawler ↗</a>
-      <a href="https://www.koreatimes.co.kr/business/companies/20261204/why-naver-coupang-block-gmarket-ssg-embrace-ai-agent-shopping" target="_blank" rel="noreferrer" class="link-draw">Korea Times: 네이버·쿠팡 AI 에이전트 차단 ↗</a>
-      <a href="https://www.digitalmarketer.co.kr/insights/coupang-robots-txt-partners-strategy" target="_blank" rel="noreferrer" class="link-draw">쿠팡과 네이버 쇼핑의 robots.txt 읽기 ↗</a>
-      <a href="https://kimjaeseok.com/essays/coupang-blocked-chatgpt-still-recommends" target="_blank" rel="noreferrer" class="link-draw">쿠팡이 막아 둔 챗GPT가 쿠팡 상품을 추천한 이유 ↗</a>
-      <a href="https://v.daum.net/v/20260519160915876" target="_blank" rel="noreferrer" class="link-draw">전자신문: 쿠팡 상품 식별번호 의무화 ↗</a>
-    </p>
+    <details class="toggle">
+      <summary>출처</summary>
+      <div class="inner">
+        <p class="source" style="margin-top:0 !important; padding-top:0; border-top:0;">
+          <a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noreferrer" class="link-draw">Google: 생성형 AI 검색 기능 최적화 ↗</a>
+          <a href="https://developers.google.com/search/docs/appearance/structured-data/product" target="_blank" rel="noreferrer" class="link-draw">Google: Product 구조화된 데이터 ↗</a>
+          <a href="https://developers.google.com/search/docs/appearance/structured-data/sd-policies" target="_blank" rel="noreferrer" class="link-draw">Google: 구조화된 데이터 일반 가이드라인 ↗</a>
+          <a href="https://developers.google.com/search/docs/appearance/google-images" target="_blank" rel="noreferrer" class="link-draw">Google: 이미지 SEO 권장사항 ↗</a>
+          <a href="https://developers.google.com/crawling/docs/google-extended" target="_blank" rel="noreferrer" class="link-draw">Google: Google-Extended ↗</a>
+          <a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="noreferrer" class="link-draw">Anthropic: 크롤러 안내 ↗</a>
+          <a href="https://platform.openai.com/docs/bots" target="_blank" rel="noreferrer" class="link-draw">OpenAI: 크롤러 안내 ↗</a>
+          <a href="https://vercel.com/blog/the-rise-of-the-ai-crawler" target="_blank" rel="noreferrer" class="link-draw">Vercel: The rise of the AI crawler ↗</a>
+          <a href="https://smartstore.naver.com/robots.txt" target="_blank" rel="noreferrer" class="link-draw">스마트스토어 robots.txt ↗</a>
+          <a href="https://www.koreatimes.co.kr/business/companies/20261204/why-naver-coupang-block-gmarket-ssg-embrace-ai-agent-shopping" target="_blank" rel="noreferrer" class="link-draw">Korea Times: 네이버·쿠팡 AI 에이전트 차단 ↗</a>
+          <a href="https://www.digitalmarketer.co.kr/insights/coupang-robots-txt-partners-strategy" target="_blank" rel="noreferrer" class="link-draw">쿠팡과 네이버 쇼핑의 robots.txt 읽기 ↗</a>
+          <a href="https://kimjaeseok.com/essays/coupang-blocked-chatgpt-still-recommends" target="_blank" rel="noreferrer" class="link-draw">쿠팡이 막아 둔 챗GPT가 쿠팡 상품을 추천한 이유 ↗</a>
+          <a href="https://v.daum.net/v/20260519160915876" target="_blank" rel="noreferrer" class="link-draw">전자신문: 쿠팡 상품 식별번호 의무화 ↗</a>
+        </p>
+      </div>
+    </details>
 
     <div class="next">
       <a href="/class/" class="btn-ink-outline">← 자료실 목록</a>
