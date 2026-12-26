@@ -83,6 +83,9 @@
     .five li::before { content: counter(f); position: absolute; left: 0; top: 0; width: 1.875rem; height: 1.875rem; border-radius: 999px; background: var(--tangerine); color: #fff; font-weight: 800; font-size: 0.9375rem; display: flex; align-items: center; justify-content: center; }
     .five b { display: block; font-size: 1.0625rem; font-weight: 800; line-height: 1.5; }
     .five span { display: block; margin-top: 0.125rem; font-size: 0.9875rem; color: rgba(30, 17, 8, 0.85); }
+    .five .fix { margin-top: 0.375rem; color: var(--ink); font-weight: 600; }
+    .five .fix em { font-style: normal; font-size: 0.8125rem; font-weight: 800; color: var(--tangerine); margin-right: 0.375rem; }
+    .five { gap: 1.125rem; }
     .five-how { margin-top: 1.25rem !important; padding-top: 1.25rem; border-top: 1px dashed var(--line); font-size: 1rem; }
     .five-box .prompt { margin-top: 0.875rem; }
     .five-box .toggle { border: 1.5px solid var(--line); background: rgba(30, 17, 8, 0.025); }
@@ -163,23 +166,6 @@
     </div>
     <h1 class="lesson-title">2027 상세페이지, <span class="hl-pen">하면 안 되는</span> 5가지</h1>
 
-    <div class="lede" id="why">
-      <p>손님이 검색창 대신 <b>챗GPT나 구글 AI에 "OO 추천해 줘"</b>라고 묻는 일이 늘고 있어요. AI는 로봇을 보내 페이지를 먼저 읽고, <b>읽어 간 글자</b>를 근거로 답을 만들어요.</p>
-      <p class="key">그런데 로봇은 이미지 속 글자를 제대로 읽지 못해요.</p>
-      <p>상세페이지가 통이미지면, AI가 내 상품을 추천하고 싶어도 근거로 쓸 글자가 없어요. 사람 눈에 예쁜 상세페이지가 <b>로봇 눈에는 텅 빈 페이지</b>일 수 있어요.</p>
-      <details class="toggle">
-        <summary>AI 검색은 어떻게 답을 만들까?</summary>
-        <div class="inner">
-          <ul class="tips">
-            <li><b>구글 AI 개요·AI 모드</b>: 구글 검색 색인에서 관련 페이지를 찾아 그 내용으로 답을 만들고, 근거 페이지 링크를 붙여요.</li>
-            <li><b>챗GPT 검색</b>: 오픈AI의 검색 로봇(OAI-SearchBot)이 읽을 수 있는 페이지만 답에 나와요.</li>
-            <li><b>버튼 뒤에 숨은 내용</b>: 버셀(Vercel) 분석에 따르면 챗GPT·클로드·퍼플렉시티 로봇은 버튼을 눌러야 불러오는 내용은 못 봐요.</li>
-            <li><b>참고</b>: 구글은 "AEO·GEO가 따로 있는 게 아니라 결국 SEO"라고 공식 문서에 적어 두었어요. 아래 5가지는 꼼수가 아니라 기본기예요.</li>
-          </ul>
-        </div>
-      </details>
-    </div>
-
     <h2 id="check">내 상세페이지 3분 진단</h2>
     <p>두 단계예요. 프롬프트를 복사해서 AI에게 맡겨요.</p>
     <p>스마트스토어·쿠팡 셀러라면 <a href="#platform" class="link-draw"><b>셀러용 정리</b></a>로 바로 가요.</p>
@@ -234,11 +220,11 @@
 
     <div class="five-box" id="five">
       <ol class="five">
-        <li><b>상세 정보를 이미지 말고 글자로</b><span>사이즈·소재·사용법을 이미지 아래에 글자로 한 번 더 써요. 디자인 이미지는 그대로 둬도 돼요.</span></li>
-        <li><b>구조화된 데이터 넣기</b><span>상품명·가격·재고를 로봇이 바로 읽는 라벨로 달아요. 카페24는 기본으로 넣어 줘요.</span></li>
-        <li><b>핵심 정보는 펼쳐서 위쪽에</b><span>가격 조건·배송·교환을 '더보기'나 탭 안에 숨기지 않아요.</span></li>
-        <li><b>고객 질문과 답을 글자로</b><span>실제 문의·리뷰에서 나온 질문 5~10개에 숫자와 조건으로 답해요.</span></li>
-        <li><b>AI 로봇이 들어오게</b><span>쇼핑몰 관리자 설정의 robots.txt에서 AI 검색 로봇을 열어요.</span></li>
+        <li><b>상세 정보를 이미지 말고 글자로</b><span class="why">AI는 로봇을 보내 페이지를 읽고, 읽어 간 글자로 답을 만들어요. 그런데 로봇은 이미지 속 글자를 제대로 읽지 못해요. 통이미지 상세페이지는 로봇 눈에 텅 빈 페이지예요.</span><span class="fix"><em>고치기</em>사이즈·소재·사용법을 이미지 아래에 글자로 한 번 더 써요. 디자인 이미지는 그대로 둬도 돼요.</span></li>
+        <li><b>구조화된 데이터 넣기</b><span class="why">구글 AI 개요는 구글 검색 색인에서 관련 페이지를 찾아 답을 만들고 근거 링크를 붙여요. 구글은 "AEO·GEO가 따로 있는 게 아니라 결국 SEO"라고 공식 문서에 적어 뒀어요.</span><span class="fix"><em>고치기</em>상품명·가격·재고를 로봇이 바로 읽는 라벨로 달아요. 카페24는 기본으로 넣어 줘요.</span></li>
+        <li><b>핵심 정보는 펼쳐서 위쪽에</b><span class="why">버셀(Vercel) 분석에 따르면 챗GPT·클로드·퍼플렉시티 로봇은 버튼을 눌러야 불러오는 내용은 못 봐요.</span><span class="fix"><em>고치기</em>가격 조건·배송·교환을 '더보기'나 탭 안에 숨기지 않아요.</span></li>
+        <li><b>고객 질문과 답을 글자로</b><span class="why">손님이 검색창 대신 챗GPT나 구글 AI에 "OO 추천해 줘"라고 묻는 일이 늘고 있어요. 질문과 답이 글자로 있으면 AI가 답의 근거로 쓸 글자가 생겨요.</span><span class="fix"><em>고치기</em>실제 문의·리뷰에서 나온 질문 5~10개에 숫자와 조건으로 답해요.</span></li>
+        <li><b>AI 로봇이 들어오게</b><span class="why">챗GPT 검색은 오픈AI의 검색 로봇(OAI-SearchBot)이 읽을 수 있는 페이지만 답에 보여 줘요. 로봇을 막아 두면 아무리 잘 만들어도 안 나와요.</span><span class="fix"><em>고치기</em>쇼핑몰 관리자 설정의 robots.txt에서 AI 검색 로봇을 열어요.</span></li>
       </ol>
       <p class="five-how"><b>프롬프트 하나로 5가지를 한 번에 고쳐요.</b> 챗GPT나 클로드에 <b>상세 이미지를 첨부하고</b> 붙여 넣어요. 자사몰 파일이 있으면 <a href="/class/start/" class="link-draw">클로드 코드</a>에서 써도 돼요.</p>
       <div class="prompt" data-prompt>
