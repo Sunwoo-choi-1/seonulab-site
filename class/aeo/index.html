@@ -83,7 +83,7 @@
     .five li::before { content: counter(f); position: absolute; left: 0; top: 0; width: 1.875rem; height: 1.875rem; border-radius: 999px; background: var(--tangerine); color: #fff; font-weight: 800; font-size: 0.9375rem; display: flex; align-items: center; justify-content: center; }
     .five b { display: block; font-size: 1.0625rem; font-weight: 800; line-height: 1.5; }
     .five span { display: block; margin-top: 0.125rem; font-size: 0.9875rem; color: rgba(30, 17, 8, 0.85); }
-    .five-how { margin-top: 0 !important; font-size: 1rem; }
+    .five-how { margin-top: 1.25rem !important; padding-top: 1.25rem; border-top: 1px dashed var(--line); font-size: 1rem; }
     .five-box .prompt { margin-top: 0.875rem; }
     .five-box .toggle { border: 1.5px solid var(--line); background: rgba(30, 17, 8, 0.025); }
     .make-card { margin-top: 1rem; }
@@ -233,6 +233,13 @@
     </div>
 
     <div class="five-box" id="five">
+      <ol class="five">
+        <li><b>상세 정보를 이미지 말고 글자로</b><span>사이즈·소재·사용법을 이미지 아래에 글자로 한 번 더 써요. 디자인 이미지는 그대로 둬도 돼요.</span></li>
+        <li><b>구조화된 데이터 넣기</b><span>상품명·가격·재고를 로봇이 바로 읽는 라벨로 달아요. 카페24는 기본으로 넣어 줘요.</span></li>
+        <li><b>핵심 정보는 펼쳐서 위쪽에</b><span>가격 조건·배송·교환을 '더보기'나 탭 안에 숨기지 않아요.</span></li>
+        <li><b>고객 질문과 답을 글자로</b><span>실제 문의·리뷰에서 나온 질문 5~10개에 숫자와 조건으로 답해요.</span></li>
+        <li><b>AI 로봇이 들어오게</b><span>쇼핑몰 관리자 설정의 robots.txt에서 AI 검색 로봇을 열어요.</span></li>
+      </ol>
       <p class="five-how"><b>프롬프트 하나로 5가지를 한 번에 고쳐요.</b> 챗GPT나 클로드에 <b>상세 이미지를 첨부하고</b> 붙여 넣어요. 자사몰 파일이 있으면 <a href="/class/start/" class="link-draw">클로드 코드</a>에서 써도 돼요.</p>
       <div class="prompt" data-prompt>
         <div class="prompt-bar">
